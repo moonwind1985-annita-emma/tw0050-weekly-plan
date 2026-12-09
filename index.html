@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>我們家的 0050 每週存股小卡</title>
+  <meta name="description" content="0050 每週最佳買進時間規劃（每週五中午 12:00）、實際走勢 vs 模型預測雙折線圖、上下一週與未來一個月趨勢分析。" />
+  <meta property="og:title" content="我們家的 0050 每週存股小卡" />
+  <meta property="og:description" content="每週五中午 12:00 最佳買點・實際 vs 預測雙折線圖・一週與一個月趨勢分析" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --card-soft: #f3f1eb;
+      --border: #e5e1d8;
+      --text: #1c1917;
+      --muted: #6b655e;
+      --primary: #0f766e;
+      --primary-soft: rgba(15, 118, 110, 0.10);
+      --primary-fg: #ffffff;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --chart-actual: #0f766e;
+      --chart-pred: #d97706;
+      --down: #15803d;
+      --up: #dc2626;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --card: #1a1d21;
+        --card-soft: #22262b;
+        --border: #2e333a;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --primary: #2dd4bf;
+        --primary-soft: rgba(45, 212, 191, 0.14);
+        --primary-fg: #0b1615;
+        --accent: #fbbf24;
+        --accent-soft: rgba(251, 191, 36, 0.14);
+        --chart-actual: #2dd4bf;
+        --chart-pred: #fbbf24;
+        --down: #4ade80;
+        --up: #f87171;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 0;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-primary { background: var(--primary); color: var(--primary-fg); }
+    .pill-soft { background: var(--primary-soft); color: var(--primary); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+
+    h1 {
+      margin: 6px 0 2px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 440px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .box-highlight {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .box-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .box-highlight .box-label { color: var(--primary); }
+
+    .box-big {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Weekday Bar Rows */
+    .bars { display: flex; flex-direction: column; gap: 7px; }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .bar-day { width: 44px; flex-shrink: 0; font-weight: 600; }
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-pct { width: 54px; text-align: right; flex-shrink: 0; }
+    .bar-val { width: 46px; text-align: right; flex-shrink: 0; color: var(--muted); }
+
+    /* Tips list */
+    .tips {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tips p { margin: 0; color: var(--muted); }
+    .tips strong { color: var(--text); }
+
+    /* Chart Tabs & Controls */
+    .tabs {
+      display: inline-flex;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .line-solid {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--chart-actual);
+      display: inline-block;
+    }
+
+    .line-dash {
+      width: 16px;
+      height: 0;
+      border-top: 2.5px dashed var(--chart-pred);
+      display: inline-block;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input { accent-color: var(--primary); }
+
+    .readout {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .readout-vals {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chart-box {
+      width: 100%;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    svg { width: 100%; height: auto; display: block; user-select: none; }
+
+    .c-primary { color: var(--primary); }
+    .c-accent { color: var(--accent); }
+    .c-down { color: var(--down); }
+    .c-up { color: var(--up); }
+    .c-muted { color: var(--muted); }
+
+    .foot-note {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="badge-row">
+          <span class="pill pill-primary">0050 元大台灣50</span>
+          <span class="sub">2026/12/09 盤後更新</span>
+        </div>
+        <h1>我們家的每週存股小卡</h1>
+        <p class="sub">不用天天盯盤，一週選對一個時間點就夠了</p>
+      </div>
+      <div class="btn-row">
+        <button id="copyWifeBtn" class="btn btn-primary" type="button">複製給老婆</button>
+      </div>
+    </header>
+
+    <!-- Section 1: Best Weekly Timing -->
+    <section class="card">
+      <div class="section-head">
+        <h2>一週哪個時間點買最好？</h2>
+        <span class="pill pill-soft">19年歷史實證</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="box box-highlight">
+          <div class="box-label">首選黃金時段</div>
+          <div class="box-big">每週五 中午</div>
+          <div class="sub mono" style="margin-top:2px;">12:00 ～ 13:00</div>
+        </div>
+        <div class="box">
+          <div class="box-label">忙碌時備案</div>
+          <div class="box-big">每週一 中午</div>
+          <div class="sub mono" style="margin-top:2px;">11:30 ～ 12:30</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="section-head">
+          <span class="sub">星期一～五平均日漲幅（越低越容易買便宜）</span>
+          <span class="sub mono">2007–2026</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-day c-primary">週五 ★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--primary);"></div></div>
+            <span class="bar-pct mono c-primary" style="font-weight:700;">+0.015%</span>
+            <span class="bar-val mono">7.18元</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-day">週四</span>
+            <div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--muted);opacity:0.45;"></div></div>
+            <span class="bar-pct mono">+0.043%</span>
+            <span class="bar-val mono">7.13元</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-day">週一 ☆</span>
+            <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--accent);opacity:0.8;"></div></div>
+            <span class="bar-pct mono">+0.046%</span>
+            <span class="bar-val mono">7.17元</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-day">週二</span>
+            <div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--muted);opacity:0.45;"></div></div>
+            <span class="bar-pct mono">+0.078%</span>
+            <span class="bar-val mono">7.13元</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-day c-muted">週三</span>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--up);opacity:0.55;"></div></div>
+            <span class="bar-pct mono c-up">+0.116%</span>
+            <span class="bar-val mono">7.14元</span>
+          </div>
+        </div>
+        <p class="sub">右欄為 2007 年起每週該日投 1 元的期末累積價值；五天長期差距不到 1%，穩定持續買最重要。</p>
+      </div>
+
+      <div class="tips">
+        <div style="font-weight:700;">給老婆的 3 句安心原則</div>
+        <p>1. <strong>週五中午最常撿到小折扣</strong>：週末前賣壓較多，且 12:00 早盤美股情緒已消化，ETF 價格最貼近淨值。</p>
+        <p>2. <strong>避開 09:00–09:30 開盤</strong>：剛開盤跳空與情緒最亂，最容易買貴。</p>
+        <p>3. <strong>不必天天買、忘了也不緊張</strong>：依家庭預算每週固定買一次（零股或整張皆可），週五忙就改週一補買。</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Actual vs Predicted Line Chart -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>實際 vs 模型預測折線圖</h2>
+          <p class="sub">點圖上任意一天查看實際價與誤差</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button id="tabWeek" class="tab active" type="button">上下一週</button>
+          <button id="tabMonth" class="tab" type="button">上下一個月</button>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="legend-item"><span class="line-solid"></span>實際收盤</span>
+          <span class="legend-item"><span class="line-dash"></span>V2 修正預測</span>
+        </div>
+        <label class="check-label">
+          <input id="toggleV1" type="checkbox" />
+          <span>對比 V1 舊模型</span>
+        </label>
+      </div>
+
+      <div class="readout mono">
+        <strong id="rdDate">12/09 (三) 今日</strong>
+        <div class="readout-vals">
+          <span id="rdActual" class="c-primary" style="font-weight:700;">實際 90.45</span>
+          <span id="rdPred" class="c-accent" style="font-weight:700;">V2預測 91.98</span>
+          <span id="rdDiff" class="c-muted">差 -1.53</span>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <svg id="trendSvg" viewBox="0 0 460 232" role="img" aria-label="0050 實際與模型預測走勢折線圖"></svg>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <div class="box-label">上一週 (12/03–12/09)</div>
+          <div style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">99.2 → 90.45 <span class="c-down" style="font-size:12px;">(-8.8%)</span></div>
+          <p class="sub">費半急殺＋Fed 決議前量縮觀望，回測低檔支撐。</p>
+        </div>
+        <div class="box box-highlight">
+          <div class="box-label">下一週 (12/10–12/16)</div>
+          <div style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">90.8 ～ 92.2 元</div>
+          <p class="sub">區間 88.6–95.7；明 Fed＋台積除息後，<strong style="color:var(--text);">週五 12/11 中午</strong>買點佳。</p>
+        </div>
+        <div class="box">
+          <div class="box-label">未來一個月 (至 01/08)</div>
+          <div style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">緩步修復至 ~94.7</div>
+          <p class="sub">合理區間 87.3–102.0；向月線 94.1 靠攏，分批最穩。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Error Analysis & Model Calibration -->
+    <section class="card">
+      <div class="section-head">
+        <h2>模型分析與修正（V1 → V2.1）</h2>
+        <span class="pill pill-soft mono">誤差縮小 7.3%</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <div class="box-label">V1 舊模型（純動能）</div>
+          <div class="box-big mono">誤差 3.28 元</div>
+          <div class="sub mono">MAPE 3.52%</div>
+        </div>
+        <div class="box box-highlight">
+          <div class="box-label">V2 修正（均值回歸）</div>
+          <div class="box-big mono">誤差 3.04 元</div>
+          <div class="sub mono">MAPE 3.26%</div>
+        </div>
+      </div>
+
+      <div class="tips">
+        <div style="font-weight:700;color:var(--accent);">為什麼最近會出現誤差？（誠實檢討）</div>
+        <p>• <strong>高波動甩尾（11/24 +10%、12/04 -2.82%）</strong>：近一個月 0050 日波動率高達 <span class="mono" style="color:var(--text);">3.99%</span>（平常約 1.3%），舊模型照前幾天方向追漲殺跌，容易過衝。</p>
+        <p>• <strong>隔夜外生跳空（12/07 跌 4.93%，誤差 -3.94 元）</strong>：週末美股費半急殺與輝達消息造成開盤直接跳空，純看台股收盤價無法提前猜到。</p>
+      </div>
+
+      <div class="tips">
+        <div style="font-weight:700;color:var(--primary);">本次已套用的 3 項修正（V2.1）</div>
+        <p>1. <strong>加入 10 日均線回歸引力＋反轉阻尼</strong>：單日漲跌超過 3% 自動降溫，修正追高殺低慣性。</p>
+        <p>2. <strong>加入美股費半／台積電 ADR 開盤前校正（權重 0.6）</strong>：因台積電占 0050 近 60%，週五買前先看昨晚 ADR，大幅吸收隔夜跳空誤差。</p>
+        <p>3. <strong>重大事件排程緩衝</strong>：明天 12/10 遇 Fed 決議與台積電除息 7 元，模型將本週買點定在事件明朗後的 <strong>12/11（週五）中午</strong>。</p>
+      </div>
+
+      <p class="foot-note">
+        提醒：模型預測線是以歷史波動與均線回歸推算的「趨勢參考區間」，股市短期無法 100% 精準預測，請搭配每週固定紀律與閒錢分批執行。
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    const HIST = [
+      {d:"11/09",w:"一",a:97.45,v1:97.45,v2:97.45,f:false},
+      {d:"11/10",w:"二",a:99.70,v1:97.45,v2:97.45,f:false},
+      {d:"11/11",w:"三",a:103.20,v1:100.94,v2:99.80,f:false},
+      {d:"11/12",w:"四",a:100.95,v1:104.78,v2:101.87,f:false},
+      {d:"11/13",w:"五",a:102.50,v1:101.29,v2:100.48,f:false},
+      {d:"11/16",w:"一",a:96.45,v1:102.31,v2:102.35,f:false},
+      {d:"11/17",w:"二",a:94.00,v1:95.21,v2:98.26,f:false},
+      {d:"11/18",w:"三",a:94.10,v1:91.66,v2:94.78,f:false},
+      {d:"11/19",w:"四",a:90.20,v1:93.45,v2:95.09,f:false},
+      {d:"11/20",w:"五",a:84.45,v1:89.16,v2:92.50,f:false},
+      {d:"11/23",w:"一",a:87.00,v1:81.80,v2:88.03,f:false},
+      {d:"11/24",w:"二",a:95.70,v1:86.12,v2:88.34,f:false},
+      {d:"11/25",w:"三",a:90.30,v1:98.79,v2:93.79,f:false},
+      {d:"11/26",w:"四",a:92.85,v1:91.21,v2:91.94,f:false},
+      {d:"11/27",w:"五",a:92.40,v1:92.07,v2:93.22,f:false},
+      {d:"11/30",w:"一",a:96.90,v1:92.98,v2:92.19,f:false},
+      {d:"12/01",w:"二",a:97.90,v1:98.01,v2:94.93,f:false},
+      {d:"12/02",w:"三",a:97.30,v1:99.41,v2:96.79,f:false},
+      {d:"12/03",w:"四",a:99.20,v1:97.41,v2:96.15,f:false},
+      {d:"12/04",w:"五",a:96.40,v1:99.56,v2:98.21,f:false},
+      {d:"12/07",w:"一",a:91.65,v1:96.15,v2:95.59,f:false},
+      {d:"12/08",w:"二",a:91.30,v1:89.57,v2:93.21,f:false},
+      {d:"12/09",w:"三",a:90.45,v1:89.90,v2:91.98,f:false}
+    ];
+
+    const FUT = [
+      {d:"12/10",w:"四",a:null,v1:null,v2:91.10,lo:89.55,hi:92.65,f:true},
+      {d:"12/11",w:"五",a:null,v1:null,v2:90.80,lo:88.62,hi:92.98,f:true},
+      {d:"12/14",w:"一",a:null,v1:null,v2:91.28,lo:88.59,hi:93.97,f:true},
+      {d:"12/15",w:"二",a:null,v1:null,v2:91.71,lo:88.59,hi:94.83,f:true},
+      {d:"12/16",w:"三",a:null,v1:null,v2:92.22,lo:88.71,hi:95.73,f:true},
+      {d:"12/17",w:"四",a:null,v1:null,v2:92.53,lo:88.68,hi:96.38,f:true},
+      {d:"12/18",w:"五",a:null,v1:null,v2:92.62,lo:88.45,hi:96.79,f:true},
+      {d:"12/21",w:"一",a:null,v1:null,v2:92.88,lo:88.41,hi:97.35,f:true},
+      {d:"12/22",w:"二",a:null,v1:null,v2:93.12,lo:88.37,hi:97.87,f:true},
+      {d:"12/23",w:"三",a:null,v1:null,v2:93.47,lo:88.45,hi:98.49,f:true},
+      {d:"12/24",w:"四",a:null,v1:null,v2:93.64,lo:88.36,hi:98.92,f:true},
+      {d:"12/25",w:"五",a:null,v1:null,v2:93.61,lo:88.10,hi:99.12,f:true},
+      {d:"12/28",w:"一",a:null,v1:null,v2:93.77,lo:88.02,hi:99.52,f:true},
+      {d:"12/29",w:"二",a:null,v1:null,v2:93.92,lo:87.95,hi:99.89,f:true},
+      {d:"12/30",w:"三",a:null,v1:null,v2:94.19,lo:87.99,hi:100.39,f:true},
+      {d:"12/31",w:"四",a:null,v1:null,v2:94.30,lo:87.89,hi:100.71,f:true},
+      {d:"01/04",w:"一",a:null,v1:null,v2:94.39,lo:87.77,hi:101.01,f:true},
+      {d:"01/05",w:"二",a:null,v1:null,v2:94.48,lo:87.67,hi:101.29,f:true},
+      {d:"01/06",w:"三",a:null,v1:null,v2:94.71,lo:87.69,hi:101.73,f:true},
+      {d:"01/07",w:"四",a:null,v1:null,v2:94.77,lo:87.57,hi:101.97,f:true},
+      {d:"01/08",w:"五",a:null,v1:null,v2:94.65,lo:87.28,hi:102.02,f:true}
+    ];
+
+    let activeRange = 'week';
+    let showV1 = false;
+    let selectedIdx = null;
+
+    function getSeries() {
+      return activeRange === 'week'
+        ? [...HIST.slice(-5), ...FUT.slice(0, 5)]
+        : [...HIST, ...FUT];
+    }
+
+    function updateReadout(pt) {
+      const label = pt.d === '12/09'
+        ? `${pt.d} (${pt.w}) 今日`
+        : (pt.f ? `${pt.d} (${pt.w}) 預測` : `${pt.d} (${pt.w}) 實績`);
+      document.getElementById('rdDate').textContent = label;
+      if (!pt.f) {
+        const diff = pt.a - pt.v2;
+        const sign = diff >= 0 ? '+' : '';
+        document.getElementById('rdActual').textContent = `實際 ${pt.a.toFixed(2)}`;
+        document.getElementById('rdPred').textContent = `V2預測 ${pt.v2.toFixed(2)}`;
+        document.getElementById('rdDiff').textContent = `差 ${sign}${diff.toFixed(2)}`;
+      } else {
+        document.getElementById('rdActual').textContent = `區間 ${pt.lo.toFixed(1)}–${pt.hi.toFixed(1)}`;
+        document.getElementById('rdPred').textContent = `中軸 ${pt.v2.toFixed(2)}`;
+        document.getElementById('rdDiff').textContent = pt.d === '12/11' ? '★ 推薦週五買點' : '模型推估';
+      }
+    }
+
+    function renderChart() {
+      const series = getSeries();
+      const todayIdx = series.findIndex(p => p.d === '12/09');
+      if (selectedIdx === null || selectedIdx >= series.length) selectedIdx = todayIdx;
+
+      const svg = document.getElementById('trendSvg');
+      const W = 460, H = 232;
+      const padL = 42, padR = 14, padT = 22, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const vals = [];
+      series.forEach(p => {
+        if (p.a != null) vals.push(p.a);
+        if (p.v2 != null) vals.push(p.v2);
+        if (showV1 && p.v1 != null) vals.push(p.v1);
+        if (p.lo != null) vals.push(p.lo);
+        if (p.hi != null) vals.push(p.hi);
+      });
+      const minV = Math.floor(Math.min(...vals) - 1);
+      const maxV = Math.ceil(Math.max(...vals) + 1);
+
+      const xAt = i => padL + (i / (series.length - 1)) * plotW;
+      const yAt = v => padT + ((maxV - v) / (maxV - minV)) * plotH;
+
+      let html = '';
+
+      for (let t = 0; t <= 4; t++) {
+        const v = minV + ((maxV - minV) * t) / 4;
+        const y = yAt(v);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />`;
+        html += `<text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="12" font-family="ui-monospace, monospace">${Math.round(v)}</text>`;
+      }
+
+      const futPts = series.map((p, i) => ({p, i})).filter(x => x.p.f);
+      if (futPts.length > 0 && todayIdx >= 0) {
+        const anchor = series[todayIdx];
+        const topEdge = [`${xAt(todayIdx).toFixed(1)},${yAt(anchor.a).toFixed(1)}`]
+          .concat(futPts.map(x => `${xAt(x.i).toFixed(1)},${yAt(x.p.hi).toFixed(1)}`));
+        const botEdge = futPts.slice().reverse().map(x => `${xAt(x.i).toFixed(1)},${yAt(x.p.lo).toFixed(1)}`)
+          .concat([`${xAt(todayIdx).toFixed(1)},${yAt(anchor.a).toFixed(1)}`]);
+        html += `<polygon points="${topEdge.concat(botEdge).join(' ')}" fill="var(--chart-pred)" fill-opacity="0.14" />`;
+      }
+
+      if (todayIdx >= 0) {
+        const tx = xAt(todayIdx);
+        html += `<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${H - padB}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3" />`;
+        html += `<text x="${tx.toFixed(1)}" y="${padT - 6}" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">今日 12/09</text>`;
+      }
+
+      if (showV1) {
+        const v1Pts = series.map((p, i) => p.v1 != null ? `${xAt(i).toFixed(1)},${yAt(p.v1).toFixed(1)}` : null).filter(Boolean);
+        html += `<polyline fill="none" stroke="var(--muted)" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="2 3" points="${v1Pts.join(' ')}" />`;
+      }
+
+      const v2Pts = series.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.v2).toFixed(1)}`);
+      html += `<polyline fill="none" stroke="var(--chart-pred)" stroke-width="2.4" stroke-dasharray="6 4" points="${v2Pts.join(' ')}" />`;
+
+      const actPts = series.map((p, i) => p.a != null ? `${xAt(i).toFixed(1)},${yAt(p.a).toFixed(1)}` : null).filter(Boolean);
+      html += `<polyline fill="none" stroke="var(--chart-actual)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" points="${actPts.join(' ')}" />`;
+
+      const friIdx = series.findIndex(p => p.d === '12/11');
+      if (friIdx >= 0) {
+        html += `<circle cx="${xAt(friIdx).toFixed(1)}" cy="${yAt(series[friIdx].v2).toFixed(1)}" r="5" fill="var(--primary)" stroke="var(--card)" stroke-width="2" />`;
+      }
+
+      const sp = series[selectedIdx];
+      const sx = xAt(selectedIdx);
+      html += `<line x1="${sx.toFixed(1)}" y1="${padT}" x2="${sx.toFixed(1)}" y2="${H - padB}" stroke="var(--text)" stroke-opacity="0.22" stroke-width="1" />`;
+      if (sp.a != null) {
+        html += `<circle cx="${sx.toFixed(1)}" cy="${yAt(sp.a).toFixed(1)}" r="4.5" fill="var(--chart-actual)" stroke="var(--card)" stroke-width="2" />`;
+      }
+      html += `<circle cx="${sx.toFixed(1)}" cy="${yAt(sp.v2).toFixed(1)}" r="4.5" fill="var(--chart-pred)" stroke="var(--card)" stroke-width="2" />`;
+
+      const step = activeRange === 'week' ? 2 : Math.ceil(series.length / 5);
+      series.forEach((p, i) => {
+        if (i === 0 || i === series.length - 1 || i % step === 0) {
+          const anchor = i === 0 ? 'start' : (i === series.length - 1 ? 'end' : 'middle');
+          html += `<text x="${xAt(i).toFixed(1)}" y="${H - 8}" text-anchor="${anchor}" fill="var(--muted)" font-size="12" font-family="ui-monospace, monospace">${p.d}</text>`;
+        }
+      });
+
+      const hitW = plotW / Math.max(1, series.length - 1);
+      series.forEach((p, i) => {
+        const rx = Math.max(padL, xAt(i) - hitW / 2);
+        html += `<rect data-idx="${i}" x="${rx.toFixed(1)}" y="${padT}" width="${hitW.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer" class="hit-zone" />`;
+      });
+
+      svg.innerHTML = html;
+      updateReadout(sp);
+
+      svg.querySelectorAll('.hit-zone').forEach(el => {
+        const pick = () => {
+          selectedIdx = parseInt(el.dataset.idx, 10);
+          renderChart();
+        };
+        el.addEventListener('click', pick);
+        el.addEventListener('mouseenter', pick);
+      });
+
+      document.getElementById('tabWeek').classList.toggle('active', activeRange === 'week');
+      document.getElementById('tabMonth').classList.toggle('active', activeRange === 'month');
+    }
+
+    document.getElementById('tabWeek').addEventListener('click', () => {
+      activeRange = 'week'; selectedIdx = null; renderChart();
+    });
+    document.getElementById('tabMonth').addEventListener('click', () => {
+      activeRange = 'month'; selectedIdx = null; renderChart();
+    });
+    document.getElementById('toggleV1').addEventListener('change', e => {
+      showV1 = e.target.checked; renderChart();
+    });
+
+    document.getElementById('copyWifeBtn').addEventListener('click', async () => {
+      const url = window.location.href;
+      const msg = [
+        '💛 我們家的 0050 每週存股小卡（12/09 更新）',
+        '• 最佳買進時間：每週五 中午 12:00～13:00（忙就改週一中午）',
+        '• 目前價格：90.45 元（比上週 99.2 便宜約 8.8%）',
+        '• 本週重點：明天 12/10 Fed 決議＋台積電除息，本週五 12/11 中午再買更安心！',
+        '• 完整折線圖與一週／一個月趨勢：' + url
+      ].join('\n');
+      const btn = document.getElementById('copyWifeBtn');
+      try {
+        await navigator.clipboard.writeText(msg);
+        btn.textContent = '已複製 ✓';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = '已複製 ✓';
+      }
+      setTimeout(() => { btn.textContent = '複製給老婆'; }, 2200);
+    });
+
+    renderChart();
+  </script>
+</body>
+</html>
