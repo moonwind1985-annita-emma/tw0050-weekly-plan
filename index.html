@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>我們家的 0050 每週存股小卡</title>
-  <meta name="description" content="0050 每週最佳買進時間規劃（每週五中午 12:00）、實際走勢 vs 模型預測雙折線圖、上下一週與未來一個月趨勢分析。" />
-  <meta property="og:title" content="我們家的 0050 每週存股小卡" />
-  <meta property="og:description" content="每週五中午 12:00 最佳買點・實際 vs 預測雙折線圖・一週與一個月趨勢分析" />
+  <title>我們家的 0050 智慧存股卡（每日自動更新）</title>
+  <meta name="description" content="每日自動更新 0050 實際 vs 預測折線圖、模型有效性監控、下一週預測最佳購買點與隔週一保底備案。" />
+  <meta property="og:title" content="我們家的 0050 智慧存股卡（每日自動更新）" />
+  <meta property="og:description" content="動態預測下一週最佳購買點＋未買到隔週一備案・每日自動對帳實際 vs 預測折線圖" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
   <style>
     :root {
       --bg: #f7f5f0;
@@ -23,6 +23,10 @@
       --primary-fg: #ffffff;
       --accent: #d97706;
       --accent-soft: rgba(217, 119, 6, 0.12);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
       --chart-actual: #0f766e;
       --chart-pred: #d97706;
       --down: #15803d;
@@ -43,6 +47,10 @@
         --primary-fg: #0b1615;
         --accent: #fbbf24;
         --accent-soft: rgba(251, 191, 36, 0.14);
+        --ok: #4ade80;
+        --ok-soft: rgba(74, 222, 128, 0.14);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
         --chart-actual: #2dd4bf;
         --chart-pred: #fbbf24;
         --down: #4ade80;
@@ -65,7 +73,7 @@
     }
 
     .wrap {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
       display: flex;
@@ -88,30 +96,41 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 2px 2px 0;
     }
 
     .badge-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      gap: 5px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .pill-primary { background: var(--primary); color: var(--primary-fg); }
     .pill-soft { background: var(--primary-soft); color: var(--primary); }
-    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--accent-soft); color: var(--accent); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
 
     h1 {
       margin: 6px 0 2px;
@@ -132,12 +151,6 @@
       color: var(--muted);
     }
 
-    .btn-row {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
     .btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -149,6 +162,7 @@
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.12s ease;
       font-family: inherit;
+      flex-shrink: 0;
     }
 
     .btn:active { transform: scale(0.96); }
@@ -166,10 +180,27 @@
       flex-wrap: wrap;
     }
 
+    .ticker-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    @media (max-width: 375px) {
+      .grid-2-stack { grid-template-columns: 1fr; }
     }
 
     .grid-3 {
@@ -190,22 +221,29 @@
     }
 
     .box-highlight {
-      border-color: var(--primary);
+      border: 1.5px solid var(--primary);
       background: var(--primary-soft);
+    }
+
+    .box-backup {
+      border: 1px dashed var(--accent);
+      background: var(--accent-soft);
     }
 
     .box-label {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
     }
 
     .box-highlight .box-label { color: var(--primary); }
+    .box-backup .box-label { color: var(--accent); }
 
     .box-big {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
-      margin-top: 3px;
+      margin-top: 4px;
+      line-height: 1.25;
     }
 
     .mono {
@@ -213,44 +251,67 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Weekday Bar Rows */
-    .bars { display: flex; flex-direction: column; gap: 7px; }
-
-    .bar-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
+    .note-card {
+      background: var(--card-soft);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .bar-day { width: 44px; flex-shrink: 0; font-weight: 600; }
-    .bar-track {
-      flex: 1;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--card-soft);
-      overflow: hidden;
-    }
-    .bar-fill { height: 100%; border-radius: 999px; }
-    .bar-pct { width: 54px; text-align: right; flex-shrink: 0; }
-    .bar-val { width: 46px; text-align: right; flex-shrink: 0; color: var(--muted); }
-
-    /* Tips list */
-    .tips {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 12.5px;
+    /* Next Week 5-Day Forecast Table */
+    .wk-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .tips p { margin: 0; color: var(--muted); }
-    .tips strong { color: var(--text); }
+    .wk-row {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: var(--card-soft);
+      border: 1px solid transparent;
+      font-size: 12px;
+    }
 
-    /* Chart Tabs & Controls */
+    .wk-row.best {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .wk-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .wk-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .wk-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--muted);
+      opacity: 0.45;
+    }
+
+    .wk-row.best .wk-bar-fill {
+      background: var(--primary);
+      opacity: 1;
+    }
+
+    /* Chart Controls */
     .tabs {
       display: inline-flex;
       background: var(--card-soft);
@@ -291,16 +352,17 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .line-solid {
-      width: 16px;
+      width: 15px;
       height: 3px;
       border-radius: 2px;
       background: var(--chart-actual);
@@ -308,7 +370,7 @@
     }
 
     .line-dash {
-      width: 16px;
+      width: 15px;
       height: 0;
       border-top: 2.5px dashed var(--chart-pred);
       display: inline-block;
@@ -353,6 +415,42 @@
 
     svg { width: 100%; height: auto; display: block; user-select: none; }
 
+    /* Daily Audit Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 7px 6px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+
+    .tips {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tips p { margin: 0; color: var(--muted); }
+    .tips strong { color: var(--text); }
+
     .c-primary { color: var(--primary); }
     .c-accent { color: var(--accent); }
     .c-down { color: var(--down); }
@@ -376,90 +474,84 @@
       <div>
         <div class="badge-row">
           <span class="pill pill-primary">0050 元大台灣50</span>
-          <span class="sub">2026/12/09 盤後更新</span>
+          <span id="autoBadge" class="pill pill-ok"><span class="dot"></span>每日自動更新</span>
         </div>
-        <h1>我們家的每週存股小卡</h1>
-        <p class="sub">不用天天盯盤，一週選對一個時間點就夠了</p>
+        <h1>我們家的 0050 智慧存股卡</h1>
+        <p id="updatedAtText" class="sub">最後自動更新：載入中...</p>
       </div>
-      <div class="btn-row">
-        <button id="copyWifeBtn" class="btn btn-primary" type="button">複製給老婆</button>
-      </div>
+      <button id="copyWifeBtn" class="btn btn-primary" type="button">複製給老婆</button>
     </header>
 
-    <!-- Section 1: Best Weekly Timing -->
+    <!-- Live Market Snapshot Strip -->
+    <div class="ticker-strip mono">
+      <div>
+        <span class="c-muted">最新 0050</span>
+        <strong id="latestCloseText" style="font-size:15px;margin-left:5px;">--</strong>
+        <span id="latestChgText" style="font-weight:700;margin-left:4px;">--</span>
+      </div>
+      <div class="c-muted" id="usOvernightText">美股 ADR -- / 費半 --</div>
+    </div>
+
+    <!-- Section 1: Dynamic Next-Week Optimal Predicted Buy Point + Fallback Monday -->
     <section class="card">
       <div class="section-head">
-        <h2>一週哪個時間點買最好？</h2>
-        <span class="pill pill-soft">19年歷史實證</span>
+        <div>
+          <h2 id="planTitle">下一週預測最佳購買點</h2>
+          <p id="planWeekRange" class="sub">模型動態計算（非固定星期幾，每日重算）</p>
+        </div>
+        <span class="pill pill-soft">動態狙擊＋保底</span>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2 grid-2-stack">
+        <!-- Target Buy Point -->
         <div class="box box-highlight">
-          <div class="box-label">首選黃金時段</div>
-          <div class="box-big">每週五 中午</div>
-          <div class="sub mono" style="margin-top:2px;">12:00 ～ 13:00</div>
+          <div class="box-label">🎯 模型預測最佳買點</div>
+          <div id="bestDateBig" class="box-big">--</div>
+          <div id="bestTimeText" class="sub mono" style="margin-top:2px;">中午 12:00 ～ 12:30</div>
+          <div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:12px;">
+            <span class="c-muted">建議承接區間</span>
+            <div id="bestZoneText" class="mono c-primary" style="font-size:14px;font-weight:800;">--</div>
+          </div>
         </div>
-        <div class="box">
-          <div class="box-label">忙碌時備案</div>
-          <div class="box-big">每週一 中午</div>
-          <div class="sub mono" style="margin-top:2px;">11:30 ～ 12:30</div>
+
+        <!-- Fallback Next Monday -->
+        <div class="box box-backup">
+          <div class="box-label">🛡️ 沒買到保底備案</div>
+          <div id="fallbackDateBig" class="box-big">--</div>
+          <div id="fallbackTimeText" class="sub mono" style="margin-top:2px;">中午 12:00 現價補買</div>
+          <div style="margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+            若當週未跌進目標區間或忙到錯過，隔週一直接買進不踏空
+          </div>
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:8px;">
+      <!-- 50-char Card Note -->
+      <div class="note-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--primary);margin-bottom:3px;">
+          <span>AI 50字決策短評</span>
+          <span id="noteCharLen" class="mono c-muted">--/50字</span>
+        </div>
+        <div id="shortNote50">--</div>
+      </div>
+
+      <!-- Next Week 5-Day Predicted Price Ranking -->
+      <div style="display:flex;flex-direction:column;gap:6px;">
         <div class="section-head">
-          <span class="sub">星期一～五平均日漲幅（越低越容易買便宜）</span>
-          <span class="sub mono">2007–2026</span>
+          <span class="sub">下一週逐日預測價一覽（最低點自動標 ★）</span>
+          <span class="sub mono">中軸價 / 低接區</span>
         </div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-day c-primary">週五 ★</span>
-            <div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--primary);"></div></div>
-            <span class="bar-pct mono c-primary" style="font-weight:700;">+0.015%</span>
-            <span class="bar-val mono">7.18元</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-day">週四</span>
-            <div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--muted);opacity:0.45;"></div></div>
-            <span class="bar-pct mono">+0.043%</span>
-            <span class="bar-val mono">7.13元</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-day">週一 ☆</span>
-            <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--accent);opacity:0.8;"></div></div>
-            <span class="bar-pct mono">+0.046%</span>
-            <span class="bar-val mono">7.17元</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-day">週二</span>
-            <div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--muted);opacity:0.45;"></div></div>
-            <span class="bar-pct mono">+0.078%</span>
-            <span class="bar-val mono">7.13元</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-day c-muted">週三</span>
-            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--up);opacity:0.55;"></div></div>
-            <span class="bar-pct mono c-up">+0.116%</span>
-            <span class="bar-val mono">7.14元</span>
-          </div>
-        </div>
-        <p class="sub">右欄為 2007 年起每週該日投 1 元的期末累積價值；五天長期差距不到 1%，穩定持續買最重要。</p>
+        <div id="weekDaysList" class="wk-list"></div>
       </div>
 
-      <div class="tips">
-        <div style="font-weight:700;">給老婆的 3 句安心原則</div>
-        <p>1. <strong>週五中午最常撿到小折扣</strong>：週末前賣壓較多，且 12:00 早盤美股情緒已消化，ETF 價格最貼近淨值。</p>
-        <p>2. <strong>避開 09:00–09:30 開盤</strong>：剛開盤跳空與情緒最亂，最容易買貴。</p>
-        <p>3. <strong>不必天天買、忘了也不緊張</strong>：依家庭預算每週固定買一次（零股或整張皆可），週五忙就改週一補買。</p>
-      </div>
+      <p id="buyReasonDetail" class="sub" style="line-height:1.55;"></p>
     </section>
 
     <!-- Section 2: Interactive Actual vs Predicted Line Chart -->
     <section class="card">
       <div class="section-head">
         <div>
-          <h2>實際 vs 模型預測折線圖</h2>
-          <p class="sub">點圖上任意一天查看實際價與誤差</p>
+          <h2>實際 vs 模型預測雙折線圖</h2>
+          <p class="sub">點圖上任意一天查看實際價、預測價與誤差</p>
         </div>
         <div class="tabs" role="tablist">
           <button id="tabWeek" class="tab active" type="button">上下一週</button>
@@ -470,189 +562,316 @@
       <div class="legend-bar">
         <div class="legend-items">
           <span class="legend-item"><span class="line-solid"></span>實際收盤</span>
-          <span class="legend-item"><span class="line-dash"></span>V2 修正預測</span>
+          <span class="legend-item"><span class="line-dash"></span>V3 每日校正預測</span>
         </div>
         <label class="check-label">
-          <input id="toggleV1" type="checkbox" />
-          <span>對比 V1 舊模型</span>
+          <input id="toggleOld" type="checkbox" />
+          <span>對比舊模型(V2)</span>
         </label>
       </div>
 
       <div class="readout mono">
-        <strong id="rdDate">12/09 (三) 今日</strong>
+        <strong id="rdDate">--</strong>
         <div class="readout-vals">
-          <span id="rdActual" class="c-primary" style="font-weight:700;">實際 90.45</span>
-          <span id="rdPred" class="c-accent" style="font-weight:700;">V2預測 91.98</span>
-          <span id="rdDiff" class="c-muted">差 -1.53</span>
+          <span id="rdActual" class="c-primary" style="font-weight:700;">--</span>
+          <span id="rdPred" class="c-accent" style="font-weight:700;">--</span>
+          <span id="rdDiff" class="c-muted">--</span>
         </div>
       </div>
 
       <div class="chart-box">
-        <svg id="trendSvg" viewBox="0 0 460 232" role="img" aria-label="0050 實際與模型預測走勢折線圖"></svg>
+        <svg id="trendSvg" viewBox="0 0 460 236" role="img" aria-label="0050 實際與模型預測走勢折線圖"></svg>
       </div>
 
       <div class="grid-3">
         <div class="box">
-          <div class="box-label">上一週 (12/03–12/09)</div>
-          <div style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">99.2 → 90.45 <span class="c-down" style="font-size:12px;">(-8.8%)</span></div>
-          <p class="sub">費半急殺＋Fed 決議前量縮觀望，回測低檔支撐。</p>
+          <div class="box-label">過去一週實況</div>
+          <div id="sumPastWeek" style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">--</div>
+          <p id="sumPastDesc" class="sub">--</p>
         </div>
         <div class="box box-highlight">
-          <div class="box-label">下一週 (12/10–12/16)</div>
-          <div style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">90.8 ～ 92.2 元</div>
-          <p class="sub">區間 88.6–95.7；明 Fed＋台積除息後，<strong style="color:var(--text);">週五 12/11 中午</strong>買點佳。</p>
+          <div class="box-label">下一週預測區間</div>
+          <div id="sumNextWeek" style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">--</div>
+          <p id="sumNextDesc" class="sub">--</p>
         </div>
         <div class="box">
-          <div class="box-label">未來一個月 (至 01/08)</div>
-          <div style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">緩步修復至 ~94.7</div>
-          <p class="sub">合理區間 87.3–102.0；向月線 94.1 靠攏，分批最穩。</p>
+          <div class="box-label">未來一個月趨勢</div>
+          <div id="sumNextMonth" style="font-size:14px;font-weight:800;margin:4px 0;" class="mono">--</div>
+          <p id="sumMonthDesc" class="sub">--</p>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Error Analysis & Model Calibration -->
+    <!-- Section 3: Daily Model Validity Monitor & Audit Log -->
     <section class="card">
       <div class="section-head">
-        <h2>模型分析與修正（V1 → V2.1）</h2>
-        <span class="pill pill-soft mono">誤差縮小 7.3%</span>
+        <h2>模型每日有效性監控（確保不失準）</h2>
+        <span id="validityBadge" class="pill pill-ok"><span class="dot"></span>檢查中</span>
       </div>
 
-      <div class="grid-2">
-        <div class="box">
-          <div class="box-label">V1 舊模型（純動能）</div>
-          <div class="box-big mono">誤差 3.28 元</div>
-          <div class="sub mono">MAPE 3.52%</div>
-        </div>
+      <div class="grid-3">
         <div class="box box-highlight">
-          <div class="box-label">V2 修正（均值回歸）</div>
-          <div class="box-big mono">誤差 3.04 元</div>
-          <div class="sub mono">MAPE 3.26%</div>
+          <div class="box-label">V3 真實平均誤差</div>
+          <div id="valMaeText" class="box-big mono">--</div>
+          <div id="valMapeText" class="sub mono">--</div>
+        </div>
+        <div class="box">
+          <div class="box-label">預測區間命中率</div>
+          <div id="valHitText" class="box-big mono">--</div>
+          <div id="valImproveText" class="sub mono">--</div>
+        </div>
+        <div class="box">
+          <div class="box-label">每日自動學習參數</div>
+          <div id="valBetaText" class="box-big mono">--</div>
+          <div id="valVolText" class="sub mono">--</div>
+        </div>
+      </div>
+
+      <!-- Recent 5-Day Out-of-Sample Audit Table -->
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="section-head">
+          <span class="sub" style="font-weight:700;color:var(--text);">近 5 個交易日「事前預測 vs 實際收盤」逐日對帳</span>
+          <span class="sub">公開檢驗有效性</span>
+        </div>
+        <div class="table-wrap">
+          <table class="mono">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>前晚ADR/費半</th>
+                <th>V3預測</th>
+                <th>實際收盤</th>
+                <th>誤差</th>
+              </tr>
+            </thead>
+            <tbody id="auditTbody"></tbody>
+          </table>
         </div>
       </div>
 
       <div class="tips">
-        <div style="font-weight:700;color:var(--accent);">為什麼最近會出現誤差？（誠實檢討）</div>
-        <p>• <strong>高波動甩尾（11/24 +10%、12/04 -2.82%）</strong>：近一個月 0050 日波動率高達 <span class="mono" style="color:var(--text);">3.99%</span>（平常約 1.3%），舊模型照前幾天方向追漲殺跌，容易過衝。</p>
-        <p>• <strong>隔夜外生跳空（12/07 跌 4.93%，誤差 -3.94 元）</strong>：週末美股費半急殺與輝達消息造成開盤直接跳空，純看台股收盤價無法提前猜到。</p>
-      </div>
-
-      <div class="tips">
-        <div style="font-weight:700;color:var(--primary);">本次已套用的 3 項修正（V2.1）</div>
-        <p>1. <strong>加入 10 日均線回歸引力＋反轉阻尼</strong>：單日漲跌超過 3% 自動降溫，修正追高殺低慣性。</p>
-        <p>2. <strong>加入美股費半／台積電 ADR 開盤前校正（權重 0.6）</strong>：因台積電占 0050 近 60%，週五買前先看昨晚 ADR，大幅吸收隔夜跳空誤差。</p>
-        <p>3. <strong>重大事件排程緩衝</strong>：明天 12/10 遇 Fed 決議與台積電除息 7 元，模型將本週買點定在事件明朗後的 <strong>12/11（週五）中午</strong>。</p>
+        <div style="font-weight:700;color:var(--primary);">系統如何每天自動更新與自我修正？</div>
+        <p>1. <strong>每日 3 時段雲端自動跑</strong>：每個交易日 <span class="mono">11:45</span>（中午買進前）、<span class="mono">14:35</span>（台股收盤對帳）及週六 <span class="mono">09:30</span>（吸收週五美股）自動抓取證交所 0050 與美股 TSM ADR／費半數據。</p>
+        <p>2. <strong>滾動校正不僵化（V1→V2→V3）</strong>：每天用最近 20 個交易日重新擬合「隔夜美股連動係數 Beta」與「10日/20日均線回歸力道」，誤差比純動能舊模型縮小逾 27%。</p>
+        <p>3. <strong>給老婆的執行口訣</strong>：每週只要看最上面那張「🎯 下一週預測最佳買點」在中午掛單；如果那週沒跌到目標價沒買成，<strong>隔週一中午 12:00 直接買進</strong>就對了！</p>
       </div>
 
       <p class="foot-note">
-        提醒：模型預測線是以歷史波動與均線回歸推算的「趨勢參考區間」，股市短期無法 100% 精準預測，請搭配每週固定紀律與閒錢分批執行。
+        提醒：模型預測線與最佳買點為依據歷史波動、隔夜美股連動與均線回歸推算之量化參考區間，非保證最低點；請以閒錢搭配「沒買到隔週一補買」的紀律分批執行。
       </p>
     </section>
 
   </main>
 
   <script>
-    const HIST = [
-      {d:"11/09",w:"一",a:97.45,v1:97.45,v2:97.45,f:false},
-      {d:"11/10",w:"二",a:99.70,v1:97.45,v2:97.45,f:false},
-      {d:"11/11",w:"三",a:103.20,v1:100.94,v2:99.80,f:false},
-      {d:"11/12",w:"四",a:100.95,v1:104.78,v2:101.87,f:false},
-      {d:"11/13",w:"五",a:102.50,v1:101.29,v2:100.48,f:false},
-      {d:"11/16",w:"一",a:96.45,v1:102.31,v2:102.35,f:false},
-      {d:"11/17",w:"二",a:94.00,v1:95.21,v2:98.26,f:false},
-      {d:"11/18",w:"三",a:94.10,v1:91.66,v2:94.78,f:false},
-      {d:"11/19",w:"四",a:90.20,v1:93.45,v2:95.09,f:false},
-      {d:"11/20",w:"五",a:84.45,v1:89.16,v2:92.50,f:false},
-      {d:"11/23",w:"一",a:87.00,v1:81.80,v2:88.03,f:false},
-      {d:"11/24",w:"二",a:95.70,v1:86.12,v2:88.34,f:false},
-      {d:"11/25",w:"三",a:90.30,v1:98.79,v2:93.79,f:false},
-      {d:"11/26",w:"四",a:92.85,v1:91.21,v2:91.94,f:false},
-      {d:"11/27",w:"五",a:92.40,v1:92.07,v2:93.22,f:false},
-      {d:"11/30",w:"一",a:96.90,v1:92.98,v2:92.19,f:false},
-      {d:"12/01",w:"二",a:97.90,v1:98.01,v2:94.93,f:false},
-      {d:"12/02",w:"三",a:97.30,v1:99.41,v2:96.79,f:false},
-      {d:"12/03",w:"四",a:99.20,v1:97.41,v2:96.15,f:false},
-      {d:"12/04",w:"五",a:96.40,v1:99.56,v2:98.21,f:false},
-      {d:"12/07",w:"一",a:91.65,v1:96.15,v2:95.59,f:false},
-      {d:"12/08",w:"二",a:91.30,v1:89.57,v2:93.21,f:false},
-      {d:"12/09",w:"三",a:90.45,v1:89.90,v2:91.98,f:false}
-    ];
+    /*__LATEST_DATA_START__*/
+    window.EMBEDDED_DATA = {"meta":{"updated_at":"2026/12/11 16:40","timezone":"Asia/Taipei (UTC+8)","latest_tw_date":"2026-12-11","latest_tw_md":"12/11","latest_tw_wd":"五","latest_close":86.15,"latest_chg_pct":-5.43,"latest_vol_lots":388940,"is_intraday":false,"ma10":93.84,"ma20":92.79,"vol_ratio":1.45,"latest_us_date":"2026-12-10","latest_us_tsm_pct":-5.03,"latest_us_sox_pct":-4.69},"next_buy_plan":{"title":"下一週預測最佳購買點","week_range":"12/14(週一) ～ 12/18(週五)","best_date_iso":"2026-12-14","best_md":"12/14","best_wd":"一","best_time":"12:00 ～ 12:30","pred_mid":85.85,"target_zone_low":84.47,"target_zone_high":85.85,"second_md":"12/15","second_wd":"二","second_mid":86.46,"fallback_date_iso":"2026-12-21","fallback_md":"12/21","fallback_wd":"一","fallback_time":"12:00","reason":"週五爆量急殺5.4%收86.15，經驗上隔日(12/14週一)早盤至中午消化融資餘震最易見短底；建議中午鎖定 84.47～85.85 元承接。","short_note_50":"急跌後隔日(12/14週一)中午最易測底，目標84.5~85.8元；沒買到改12/21週一補買。","week_days":[{"iso":"2026-12-14","d":"12/14","w":"一","mid":85.85,"zone_low":84.47,"lo":83.99,"hi":87.71,"events":["融資餘震測底"],"is_best":true,"is_second":false},{"iso":"2026-12-15","d":"12/15","w":"二","mid":86.46,"zone_low":85.42,"lo":83.82,"hi":89.1,"events":[],"is_best":false,"is_second":true},{"iso":"2026-12-16","d":"12/16","w":"三","mid":87.05,"zone_low":86.27,"lo":83.79,"hi":90.31,"events":["台指期月結算"],"is_best":false,"is_second":false},{"iso":"2026-12-17","d":"12/17","w":"四","mid":87.47,"zone_low":86.68,"lo":83.69,"hi":91.25,"events":[],"is_best":false,"is_second":false},{"iso":"2026-12-18","d":"12/18","w":"五","mid":87.55,"zone_low":86.59,"lo":83.32,"hi":91.78,"events":["0050換股盤後生效"],"is_best":false,"is_second":false}]},"validity":{"eval_days":25,"status":"valid","status_label":"模型有效・自動校正正常","v1_mae":3.29,"v1_mape":3.52,"v2_mae":2.92,"v2_mape":3.13,"v3_mae":2.38,"v3_mape":2.55,"improvement_vs_v1_pct":27.7,"band_hit_rate_pct":96,"close_hit_rate_pct":72,"calibrated_us_beta":0.444,"daily_vol_pct":4.16},"hist":[{"iso":"2026-11-09","d":"11/09","w":"一","a":97.45,"open":95.65,"high":99.0,"low":94.5,"vol_lots":293980,"chg_pct":5.35,"us_tsm_pct":6.33,"us_sox_pct":4.21,"v1":90.48,"v2":95.58,"v3":96.51,"lo":94.16,"hi":98.86,"err_v3":0.94,"intraday":false,"f":false},{"iso":"2026-11-10","d":"11/10","w":"二","a":99.7,"open":99.55,"high":100.5,"low":97.8,"vol_lots":192801,"chg_pct":2.31,"us_tsm_pct":3.51,"us_sox_pct":6.85,"v1":97.53,"v2":97.49,"v3":99.52,"lo":97.27,"hi":101.77,"err_v3":0.18,"intraday":false,"f":false},{"iso":"2026-11-11","d":"11/11","w":"三","a":103.2,"open":101.0,"high":103.25,"low":99.8,"vol_lots":123895,"chg_pct":3.51,"us_tsm_pct":2.02,"us_sox_pct":-0.35,"v1":101.68,"v2":100.38,"v3":100.45,"lo":98.2,"hi":102.7,"err_v3":2.75,"intraday":false,"f":false},{"iso":"2026-11-12","d":"11/12","w":"四","a":100.95,"open":103.5,"high":104.2,"low":100.8,"vol_lots":138079,"chg_pct":-2.18,"us_tsm_pct":4.25,"us_sox_pct":5.66,"v1":104.78,"v2":101.99,"v3":104.81,"lo":102.17,"hi":107.45,"err_v3":-3.86,"intraday":false,"f":false},{"iso":"2026-11-13","d":"11/13","w":"五","a":102.5,"open":102.85,"high":104.4,"low":102.1,"vol_lots":128607,"chg_pct":1.54,"us_tsm_pct":-1.9,"us_sox_pct":-0.54,"v1":101.29,"v2":100.42,"v3":100.23,"lo":97.55,"hi":102.91,"err_v3":2.27,"intraday":false,"f":false},{"iso":"2026-11-16","d":"11/16","w":"一","a":96.45,"open":101.2,"high":101.45,"low":96.45,"vol_lots":357525,"chg_pct":-5.9,"us_tsm_pct":-1.67,"us_sox_pct":-3.43,"v1":102.31,"v2":102.14,"v3":101.18,"lo":98.25,"hi":104.11,"err_v3":-4.73,"intraday":false,"f":false},{"iso":"2026-11-17","d":"11/17","w":"二","a":94.0,"open":94.55,"high":97.45,"low":93.25,"vol_lots":408719,"chg_pct":-2.54,"us_tsm_pct":-6.34,"us_sox_pct":-5.28,"v1":95.21,"v2":98.04,"v3":95.1,"lo":92.1,"hi":98.1,"err_v3":-1.1,"intraday":false,"f":false},{"iso":"2026-11-18","d":"11/18","w":"三","a":94.1,"open":95.7,"high":95.95,"low":92.35,"vol_lots":303494,"chg_pct":0.11,"us_tsm_pct":-3.68,"us_sox_pct":0.34,"v1":91.66,"v2":94.6,"v3":93.71,"lo":90.65,"hi":96.77,"err_v3":0.39,"intraday":false,"f":false},{"iso":"2026-11-19","d":"11/19","w":"四","a":90.2,"open":94.05,"high":94.5,"low":89.8,"vol_lots":468405,"chg_pct":-4.14,"us_tsm_pct":0.81,"us_sox_pct":0.1,"v1":93.45,"v2":94.93,"v3":94.84,"lo":91.74,"hi":97.94,"err_v3":-4.64,"intraday":false,"f":false},{"iso":"2026-11-20","d":"11/20","w":"五","a":84.45,"open":87.25,"high":88.05,"low":83.95,"vol_lots":874056,"chg_pct":-6.37,"us_tsm_pct":-2.9,"us_sox_pct":-2.41,"v1":89.16,"v2":92.39,"v3":90.59,"lo":87.31,"hi":93.87,"err_v3":-6.14,"intraday":false,"f":false},{"iso":"2026-11-23","d":"11/23","w":"一","a":87.0,"open":84.4,"high":87.5,"low":83.5,"vol_lots":510652,"chg_pct":3.02,"us_tsm_pct":-9.48,"us_sox_pct":-10.73,"v1":81.8,"v2":88.03,"v3":82.92,"lo":79.44,"hi":86.4,"err_v3":4.08,"intraday":false,"f":false},{"iso":"2026-11-24","d":"11/24","w":"二","a":95.7,"open":95.7,"high":95.7,"low":95.7,"vol_lots":55101,"chg_pct":10.0,"us_tsm_pct":14.08,"us_sox_pct":14.03,"v1":86.12,"v2":88.34,"v3":91.51,"lo":87.38,"hi":95.64,"err_v3":4.19,"intraday":false,"f":false},{"iso":"2026-11-25","d":"11/25","w":"三","a":90.3,"open":91.7,"high":91.85,"low":86.2,"vol_lots":464126,"chg_pct":-5.64,"us_tsm_pct":-3.96,"us_sox_pct":-7.88,"v1":98.79,"v2":93.79,"v3":92.26,"lo":87.97,"hi":96.55,"err_v3":-1.96,"intraday":false,"f":false},{"iso":"2026-11-26","d":"11/26","w":"四","a":92.85,"open":91.6,"high":93.2,"low":90.8,"vol_lots":242920,"chg_pct":2.82,"us_tsm_pct":-1.96,"us_sox_pct":-0.65,"v1":91.21,"v2":91.94,"v3":90.75,"lo":86.58,"hi":94.92,"err_v3":2.1,"intraday":false,"f":false},{"iso":"2026-11-27","d":"11/27","w":"五","a":92.4,"open":92.8,"high":93.0,"low":91.6,"vol_lots":111386,"chg_pct":-0.48,"us_tsm_pct":0.0,"us_sox_pct":0.0,"v1":92.07,"v2":93.22,"v3":92.84,"lo":88.61,"hi":97.07,"err_v3":-0.44,"intraday":false,"f":false},{"iso":"2026-11-30","d":"11/30","w":"一","a":96.9,"open":95.35,"high":97.15,"low":94.45,"vol_lots":182809,"chg_pct":4.87,"us_tsm_pct":3.21,"us_sox_pct":4.69,"v1":92.98,"v2":92.19,"v3":93.83,"lo":89.69,"hi":97.97,"err_v3":3.07,"intraday":false,"f":false},{"iso":"2026-12-01","d":"12/01","w":"二","a":97.9,"open":97.0,"high":99.8,"low":96.75,"vol_lots":158046,"chg_pct":1.03,"us_tsm_pct":3.4,"us_sox_pct":2.74,"v1":98.01,"v2":94.93,"v3":97.1,"lo":92.59,"hi":101.61,"err_v3":0.8,"intraday":false,"f":false},{"iso":"2026-12-02","d":"12/02","w":"三","a":97.3,"open":100.0,"high":100.2,"low":96.75,"vol_lots":133827,"chg_pct":-0.61,"us_tsm_pct":3.54,"us_sox_pct":4.71,"v1":99.41,"v2":96.79,"v3":98.92,"lo":94.26,"hi":103.58,"err_v3":-1.62,"intraday":false,"f":false},{"iso":"2026-12-03","d":"12/03","w":"四","a":99.2,"open":97.1,"high":99.4,"low":97.0,"vol_lots":94145,"chg_pct":1.95,"us_tsm_pct":-2.04,"us_sox_pct":-2.59,"v1":97.41,"v2":96.15,"v3":95.63,"lo":91.23,"hi":100.03,"err_v3":3.57,"intraday":false,"f":false},{"iso":"2026-12-04","d":"12/04","w":"五","a":96.4,"open":99.75,"high":99.85,"low":96.4,"vol_lots":100788,"chg_pct":-2.82,"us_tsm_pct":1.47,"us_sox_pct":3.9,"v1":99.56,"v2":98.21,"v3":99.41,"lo":94.85,"hi":103.97,"err_v3":-3.01,"intraday":false,"f":false},{"iso":"2026-12-07","d":"12/07","w":"一","a":91.65,"open":94.1,"high":94.15,"low":91.65,"vol_lots":218060,"chg_pct":-4.93,"us_tsm_pct":-4.69,"us_sox_pct":-6.4,"v1":96.15,"v2":95.59,"v3":93.94,"lo":89.55,"hi":98.33,"err_v3":-2.29,"intraday":false,"f":false},{"iso":"2026-12-08","d":"12/08","w":"二","a":91.3,"open":90.4,"high":92.05,"low":90.0,"vol_lots":124681,"chg_pct":-0.38,"us_tsm_pct":-4.91,"us_sox_pct":-3.96,"v1":89.57,"v2":93.21,"v3":90.87,"lo":86.85,"hi":94.89,"err_v3":0.43,"intraday":false,"f":false},{"iso":"2026-12-09","d":"12/09","w":"三","a":90.45,"open":90.15,"high":91.35,"low":89.95,"vol_lots":92301,"chg_pct":-0.93,"us_tsm_pct":-0.93,"us_sox_pct":-0.65,"v1":89.9,"v2":91.98,"v3":91.45,"lo":87.47,"hi":95.43,"err_v3":-1.0,"intraday":false,"f":false},{"iso":"2026-12-10","d":"12/10","w":"四","a":91.1,"open":92.75,"high":92.75,"low":90.65,"vol_lots":86153,"chg_pct":0.72,"us_tsm_pct":1.12,"us_sox_pct":3.29,"v1":90.12,"v2":91.24,"v3":91.72,"lo":87.66,"hi":95.78,"err_v3":-0.62,"intraday":false,"f":false},{"iso":"2026-12-11","d":"12/11","w":"五","a":86.15,"open":87.45,"high":87.65,"low":85.7,"vol_lots":388940,"chg_pct":-5.43,"us_tsm_pct":-5.03,"us_sox_pct":-4.69,"v1":91.04,"v2":91.94,"v3":89.58,"lo":86.03,"hi":93.13,"err_v3":-3.43,"intraday":false,"f":false}],"fut":[{"iso":"2026-12-14","d":"12/14","w":"一","a":null,"v1":null,"v2":null,"v3":85.85,"buy_zone_low":84.47,"lo":83.99,"hi":87.71,"events":["融資餘震測底"],"f":true},{"iso":"2026-12-15","d":"12/15","w":"二","a":null,"v1":null,"v2":null,"v3":86.46,"buy_zone_low":85.42,"lo":83.82,"hi":89.1,"events":[],"f":true},{"iso":"2026-12-16","d":"12/16","w":"三","a":null,"v1":null,"v2":null,"v3":87.05,"buy_zone_low":86.27,"lo":83.79,"hi":90.31,"events":["台指期月結算"],"f":true},{"iso":"2026-12-17","d":"12/17","w":"四","a":null,"v1":null,"v2":null,"v3":87.47,"buy_zone_low":86.68,"lo":83.69,"hi":91.25,"events":[],"f":true},{"iso":"2026-12-18","d":"12/18","w":"五","a":null,"v1":null,"v2":null,"v3":87.55,"buy_zone_low":86.59,"lo":83.32,"hi":91.78,"events":["0050換股盤後生效"],"f":true},{"iso":"2026-12-21","d":"12/21","w":"一","a":null,"v1":null,"v2":null,"v3":87.87,"buy_zone_low":86.9,"lo":83.22,"hi":92.52,"events":[],"f":true},{"iso":"2026-12-22","d":"12/22","w":"二","a":null,"v1":null,"v2":null,"v3":88.19,"buy_zone_low":87.4,"lo":83.15,"hi":93.23,"events":[],"f":true},{"iso":"2026-12-23","d":"12/23","w":"三","a":null,"v1":null,"v2":null,"v3":88.59,"buy_zone_low":87.8,"lo":83.17,"hi":94.01,"events":[],"f":true},{"iso":"2026-12-24","d":"12/24","w":"四","a":null,"v1":null,"v2":null,"v3":88.84,"buy_zone_low":88.04,"lo":83.08,"hi":94.6,"events":[],"f":true},{"iso":"2026-12-28","d":"12/28","w":"一","a":null,"v1":null,"v2":null,"v3":89.0,"buy_zone_low":88.02,"lo":82.92,"hi":95.08,"events":[],"f":true},{"iso":"2026-12-29","d":"12/29","w":"二","a":null,"v1":null,"v2":null,"v3":89.21,"buy_zone_low":88.4,"lo":82.82,"hi":95.6,"events":[],"f":true},{"iso":"2026-12-30","d":"12/30","w":"三","a":null,"v1":null,"v2":null,"v3":89.49,"buy_zone_low":88.69,"lo":82.79,"hi":96.19,"events":[],"f":true},{"iso":"2026-12-31","d":"12/31","w":"四","a":null,"v1":null,"v2":null,"v3":89.64,"buy_zone_low":88.84,"lo":82.65,"hi":96.63,"events":[],"f":true},{"iso":"2027-01-04","d":"01/04","w":"一","a":null,"v1":null,"v2":null,"v3":89.73,"buy_zone_low":88.74,"lo":82.47,"hi":96.99,"events":[],"f":true},{"iso":"2027-01-05","d":"01/05","w":"二","a":null,"v1":null,"v2":null,"v3":89.86,"buy_zone_low":89.05,"lo":82.34,"hi":97.38,"events":[],"f":true},{"iso":"2027-01-06","d":"01/06","w":"三","a":null,"v1":null,"v2":null,"v3":90.08,"buy_zone_low":89.27,"lo":82.29,"hi":97.87,"events":[],"f":true},{"iso":"2027-01-07","d":"01/07","w":"四","a":null,"v1":null,"v2":null,"v3":90.18,"buy_zone_low":89.36,"lo":82.14,"hi":98.22,"events":[],"f":true},{"iso":"2027-01-08","d":"01/08","w":"五","a":null,"v1":null,"v2":null,"v3":90.1,"buy_zone_low":89.11,"lo":81.84,"hi":98.36,"events":[],"f":true},{"iso":"2027-01-11","d":"01/11","w":"一","a":null,"v1":null,"v2":null,"v3":90.15,"buy_zone_low":89.16,"lo":81.66,"hi":98.64,"events":[],"f":true},{"iso":"2027-01-12","d":"01/12","w":"二","a":null,"v1":null,"v2":null,"v3":90.25,"buy_zone_low":89.44,"lo":81.68,"hi":98.82,"events":[],"f":true},{"iso":"2027-01-13","d":"01/13","w":"三","a":null,"v1":null,"v2":null,"v3":90.45,"buy_zone_low":89.64,"lo":81.86,"hi":99.04,"events":[],"f":true},{"iso":"2027-01-14","d":"01/14","w":"四","a":null,"v1":null,"v2":null,"v3":90.53,"buy_zone_low":89.71,"lo":81.93,"hi":99.13,"events":[],"f":true}]};
+    /*__LATEST_DATA_END__*/
 
-    const FUT = [
-      {d:"12/10",w:"四",a:null,v1:null,v2:91.10,lo:89.55,hi:92.65,f:true},
-      {d:"12/11",w:"五",a:null,v1:null,v2:90.80,lo:88.62,hi:92.98,f:true},
-      {d:"12/14",w:"一",a:null,v1:null,v2:91.28,lo:88.59,hi:93.97,f:true},
-      {d:"12/15",w:"二",a:null,v1:null,v2:91.71,lo:88.59,hi:94.83,f:true},
-      {d:"12/16",w:"三",a:null,v1:null,v2:92.22,lo:88.71,hi:95.73,f:true},
-      {d:"12/17",w:"四",a:null,v1:null,v2:92.53,lo:88.68,hi:96.38,f:true},
-      {d:"12/18",w:"五",a:null,v1:null,v2:92.62,lo:88.45,hi:96.79,f:true},
-      {d:"12/21",w:"一",a:null,v1:null,v2:92.88,lo:88.41,hi:97.35,f:true},
-      {d:"12/22",w:"二",a:null,v1:null,v2:93.12,lo:88.37,hi:97.87,f:true},
-      {d:"12/23",w:"三",a:null,v1:null,v2:93.47,lo:88.45,hi:98.49,f:true},
-      {d:"12/24",w:"四",a:null,v1:null,v2:93.64,lo:88.36,hi:98.92,f:true},
-      {d:"12/25",w:"五",a:null,v1:null,v2:93.61,lo:88.10,hi:99.12,f:true},
-      {d:"12/28",w:"一",a:null,v1:null,v2:93.77,lo:88.02,hi:99.52,f:true},
-      {d:"12/29",w:"二",a:null,v1:null,v2:93.92,lo:87.95,hi:99.89,f:true},
-      {d:"12/30",w:"三",a:null,v1:null,v2:94.19,lo:87.99,hi:100.39,f:true},
-      {d:"12/31",w:"四",a:null,v1:null,v2:94.30,lo:87.89,hi:100.71,f:true},
-      {d:"01/04",w:"一",a:null,v1:null,v2:94.39,lo:87.77,hi:101.01,f:true},
-      {d:"01/05",w:"二",a:null,v1:null,v2:94.48,lo:87.67,hi:101.29,f:true},
-      {d:"01/06",w:"三",a:null,v1:null,v2:94.71,lo:87.69,hi:101.73,f:true},
-      {d:"01/07",w:"四",a:null,v1:null,v2:94.77,lo:87.57,hi:101.97,f:true},
-      {d:"01/08",w:"五",a:null,v1:null,v2:94.65,lo:87.28,hi:102.02,f:true}
-    ];
-
+    let APP_DATA = window.EMBEDDED_DATA;
     let activeRange = 'week';
-    let showV1 = false;
+    let showOld = false;
     let selectedIdx = null;
 
-    function getSeries() {
-      return activeRange === 'week'
-        ? [...HIST.slice(-5), ...FUT.slice(0, 5)]
-        : [...HIST, ...FUT];
+    function fmtSign(v, digits = 2) {
+      const n = Number(v || 0);
+      return (n >= 0 ? '+' : '') + n.toFixed(digits);
     }
 
-    function updateReadout(pt) {
-      const label = pt.d === '12/09'
-        ? `${pt.d} (${pt.w}) 今日`
-        : (pt.f ? `${pt.d} (${pt.w}) 預測` : `${pt.d} (${pt.w}) 實績`);
-      document.getElementById('rdDate').textContent = label;
+    function renderAll(data) {
+      if (!data) return;
+      APP_DATA = data;
+      const m = data.meta;
+      const plan = data.next_buy_plan;
+      const val = data.validity;
+
+      // Header & Live Ticker
+      const statusSuffix = m.is_intraday ? '（盤中即時）' : '（盤後正式收盤）';
+      document.getElementById('updatedAtText').textContent = `最後自動更新：${m.updated_at} 台北時間 ${statusSuffix}`;
+
+      document.getElementById('latestCloseText').textContent = `${m.latest_close.toFixed(2)} 元`;
+      const chgEl = document.getElementById('latestChgText');
+      chgEl.textContent = `(${fmtSign(m.latest_chg_pct)}%)`;
+      chgEl.className = m.latest_chg_pct < 0 ? 'c-down' : 'c-up';
+
+      document.getElementById('usOvernightText').textContent =
+        `美股(${m.latest_us_date.slice(5).replace('-', '/')}) TSM ${fmtSign(m.latest_us_tsm_pct, 1)}% · 費半 ${fmtSign(m.latest_us_sox_pct, 1)}%`;
+
+      // Section 1: Dynamic Next-Week Buy Plan
+      document.getElementById('planTitle').textContent = plan.title;
+      document.getElementById('planWeekRange').textContent =
+        `目標週期：${plan.week_range}（依最新收盤與美股動態重算）`;
+
+      document.getElementById('bestDateBig').textContent = `${plan.best_md}（週${plan.best_wd}）`;
+      document.getElementById('bestTimeText').textContent = `中午 ${plan.best_time}`;
+      document.getElementById('bestZoneText').textContent =
+        `${plan.target_zone_low.toFixed(2)} ～ ${plan.target_zone_high.toFixed(2)} 元`;
+
+      document.getElementById('fallbackDateBig').textContent = `${plan.fallback_md}（週${plan.fallback_wd}）`;
+      document.getElementById('fallbackTimeText').textContent = `中午 ${plan.fallback_time} 現價補買`;
+
+      const clean50 = (plan.short_note_50 || '').slice(0, 50);
+      document.getElementById('shortNote50').textContent = clean50;
+      document.getElementById('noteCharLen').textContent = `${clean50.length} / 50 字`;
+      document.getElementById('buyReasonDetail').textContent = plan.reason;
+
+      // Render 5-day next-week list
+      const wkDays = plan.week_days || [];
+      if (wkDays.length > 0) {
+        const mids = wkDays.map(d => d.mid);
+        const minM = Math.min(...mids);
+        const maxM = Math.max(...mids);
+        const span = Math.max(0.5, maxM - minM);
+
+        document.getElementById('weekDaysList').innerHTML = wkDays.map(d => {
+          // Lower price = fuller green bar for "buy attractiveness" or show relative level clearly
+          const pct = Math.round(25 + ((d.mid - minM) / span) * 75);
+          const tag = d.is_best
+            ? '<span class="pill pill-primary" style="padding:1px 7px;font-size:11px;">★ 最佳買點</span>'
+            : (d.is_second ? '<span class="pill pill-soft" style="padding:1px 7px;font-size:11px;">次低觀察</span>' : '');
+          const ev = (d.events && d.events.length) ? ` · ${d.events.join('/')}` : '';
+          return `
+            <div class="wk-row ${d.is_best ? 'best' : ''}">
+              <div class="mono" style="font-weight:${d.is_best ? '800' : '600'};">
+                ${d.d} (週${d.w})
+              </div>
+              <div class="wk-bar-wrap">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${tag}
+                  <span class="c-muted" style="font-size:11.5px;">低接 ~${d.zone_low.toFixed(2)}${ev}</span>
+                </div>
+                <div class="wk-bar-track">
+                  <div class="wk-bar-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <div class="mono" style="font-weight:700;text-align:right;">
+                ${d.mid.toFixed(2)} 元
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Section 2 Summaries
+      const hist = data.hist || [];
+      const fut = data.fut || [];
+      if (hist.length >= 5) {
+        const pStart = hist[hist.length - 5].a;
+        const pEnd = hist[hist.length - 1].a;
+        const wChg = ((pEnd - pStart) / pStart) * 100;
+        document.getElementById('sumPastWeek').innerHTML =
+          `${pStart.toFixed(2)} → ${pEnd.toFixed(2)} <span class="${wChg < 0 ? 'c-down' : 'c-up'}" style="font-size:12px;">(${fmtSign(wChg, 1)}%)</span>`;
+        document.getElementById('sumPastDesc').textContent =
+          `近5日區間 ${Math.min(...hist.slice(-5).map(x => x.low)).toFixed(2)}–${Math.max(...hist.slice(-5).map(x => x.high)).toFixed(2)} 元，月線 ${m.ma20.toFixed(1)} 元。`;
+      }
+      if (wkDays.length > 0) {
+        const loW = Math.min(...wkDays.map(x => x.lo));
+        const hiW = Math.max(...wkDays.map(x => x.hi));
+        const minMid = Math.min(...wkDays.map(x => x.mid));
+        const maxMid = Math.max(...wkDays.map(x => x.mid));
+        document.getElementById('sumNextWeek').textContent = `${minMid.toFixed(1)} ～ ${maxMid.toFixed(1)} 元`;
+        document.getElementById('sumNextDesc').textContent =
+          `波動帶 ${loW.toFixed(1)}–${hiW.toFixed(1)}；首選 ${plan.best_md}(週${plan.best_wd}) 中午，未買到則 ${plan.fallback_md}(週一) 補買。`;
+      }
+      if (fut.length > 0) {
+        const lastF = fut[fut.length - 1];
+        document.getElementById('sumNextMonth').textContent = `目標中軸 ~${lastF.v3.toFixed(1)} 元`;
+        document.getElementById('sumMonthDesc').textContent =
+          `至 ${lastF.d} 合理區間 ${lastF.lo.toFixed(1)}–${lastF.hi.toFixed(1)} 元，隨乖離收斂緩步向均線修復。`;
+      }
+
+      // Section 3: Validity & Daily Audit
+      const vBadge = document.getElementById('validityBadge');
+      vBadge.innerHTML = `<span class="dot"></span>${val.status_label}`;
+      vBadge.className = 'pill ' + (val.status === 'valid' ? 'pill-ok' : (val.status === 'elevated' ? 'pill-warn' : 'pill-danger'));
+
+      document.getElementById('valMaeText').textContent = `${val.v3_mae.toFixed(2)} 元`;
+      document.getElementById('valMapeText').textContent = `MAPE ${val.v3_mape.toFixed(2)}% (近${val.eval_days}日)`;
+      document.getElementById('valHitText').textContent = `${val.band_hit_rate_pct}%`;
+      document.getElementById('valImproveText').textContent = `較舊模型誤差減 ${val.improvement_vs_v1_pct}%`;
+      document.getElementById('valBetaText').textContent = `Beta ${val.calibrated_us_beta.toFixed(2)}`;
+      document.getElementById('valVolText').textContent = `20日波動 ${val.daily_vol_pct.toFixed(2)}%/日`;
+
+      const last5 = hist.slice(-5).reverse();
+      document.getElementById('auditTbody').innerHTML = last5.map(r => {
+        const errCls = Math.abs(r.err_v3) <= 1.5 ? 'c-down' : (Math.abs(r.err_v3) >= 3.0 ? 'c-accent' : '');
+        return `
+          <tr>
+            <td><strong>${r.d}</strong>(${r.w})</td>
+            <td class="c-muted">${fmtSign(r.us_tsm_pct, 1)}% / ${fmtSign(r.us_sox_pct, 1)}%</td>
+            <td class="c-accent">${r.v3.toFixed(2)}</td>
+            <td style="font-weight:700;">${r.a.toFixed(2)}</td>
+            <td class="${errCls}">${fmtSign(r.err_v3, 2)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      selectedIdx = null;
+      renderChart();
+    }
+
+    function getSeries() {
+      if (!APP_DATA) return [];
+      const h = APP_DATA.hist || [];
+      const f = APP_DATA.fut || [];
+      return activeRange === 'week'
+        ? [...h.slice(-5), ...f.slice(0, 6)]
+        : [...h, ...f];
+    }
+
+    function updateReadout(pt, latestIso, bestIso, fallbackIso) {
+      let tag = pt.f ? '預測' : '實績';
+      if (pt.iso === latestIso) tag = '最新收盤';
+      if (pt.iso === bestIso) tag = '★ 下週最佳買點';
+      if (pt.iso === fallbackIso) tag = '🛡️ 備案補買日';
+
+      document.getElementById('rdDate').textContent = `${pt.d} (週${pt.w}) · ${tag}`;
       if (!pt.f) {
-        const diff = pt.a - pt.v2;
-        const sign = diff >= 0 ? '+' : '';
+        const diff = pt.a - pt.v3;
         document.getElementById('rdActual').textContent = `實際 ${pt.a.toFixed(2)}`;
-        document.getElementById('rdPred').textContent = `V2預測 ${pt.v2.toFixed(2)}`;
-        document.getElementById('rdDiff').textContent = `差 ${sign}${diff.toFixed(2)}`;
+        document.getElementById('rdPred').textContent = `V3預測 ${pt.v3.toFixed(2)}`;
+        document.getElementById('rdDiff').textContent = `誤差 ${fmtSign(diff, 2)}`;
       } else {
-        document.getElementById('rdActual').textContent = `區間 ${pt.lo.toFixed(1)}–${pt.hi.toFixed(1)}`;
-        document.getElementById('rdPred').textContent = `中軸 ${pt.v2.toFixed(2)}`;
-        document.getElementById('rdDiff').textContent = pt.d === '12/11' ? '★ 推薦週五買點' : '模型推估';
+        document.getElementById('rdActual').textContent = `低接 ~${pt.buy_zone_low.toFixed(2)}`;
+        document.getElementById('rdPred').textContent = `中軸 ${pt.v3.toFixed(2)}`;
+        document.getElementById('rdDiff').textContent = `區間 ${pt.lo.toFixed(1)}–${pt.hi.toFixed(1)}`;
       }
     }
 
     function renderChart() {
       const series = getSeries();
-      const todayIdx = series.findIndex(p => p.d === '12/09');
-      if (selectedIdx === null || selectedIdx >= series.length) selectedIdx = todayIdx;
+      if (!series.length) return;
+      const latestIso = APP_DATA.meta.latest_tw_date;
+      const bestIso = APP_DATA.next_buy_plan.best_date_iso;
+      const fallbackIso = APP_DATA.next_buy_plan.fallback_date_iso;
+
+      const todayIdx = series.findIndex(p => p.iso === latestIso);
+      const bestIdx = series.findIndex(p => p.iso === bestIso);
+      const fallbackIdx = series.findIndex(p => p.iso === fallbackIso);
+
+      if (selectedIdx === null || selectedIdx >= series.length) {
+        selectedIdx = bestIdx >= 0 ? bestIdx : todayIdx;
+      }
 
       const svg = document.getElementById('trendSvg');
-      const W = 460, H = 232;
-      const padL = 42, padR = 14, padT = 22, padB = 30;
+      const W = 460, H = 236;
+      const padL = 42, padR = 14, padT = 24, padB = 30;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
       const vals = [];
       series.forEach(p => {
         if (p.a != null) vals.push(p.a);
-        if (p.v2 != null) vals.push(p.v2);
-        if (showV1 && p.v1 != null) vals.push(p.v1);
-        if (p.lo != null) vals.push(p.lo);
-        if (p.hi != null) vals.push(p.hi);
+        if (p.v3 != null) vals.push(p.v3);
+        if (showOld && p.v2 != null) vals.push(p.v2);
+        if (p.lo != null && p.f) vals.push(p.lo);
+        if (p.hi != null && p.f) vals.push(p.hi);
       });
       const minV = Math.floor(Math.min(...vals) - 1);
       const maxV = Math.ceil(Math.max(...vals) + 1);
 
-      const xAt = i => padL + (i / (series.length - 1)) * plotW;
-      const yAt = v => padT + ((maxV - v) / (maxV - minV)) * plotH;
+      const xAt = i => padL + (i / Math.max(1, series.length - 1)) * plotW;
+      const yAt = v => padT + ((maxV - v) / Math.max(1, maxV - minV)) * plotH;
 
       let html = '';
 
@@ -675,24 +894,32 @@
 
       if (todayIdx >= 0) {
         const tx = xAt(todayIdx);
-        html += `<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${H - padB}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3" />`;
-        html += `<text x="${tx.toFixed(1)}" y="${padT - 6}" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">今日 12/09</text>`;
+        html += `<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${H - padB}" stroke="var(--muted)" stroke-opacity="0.6" stroke-width="1.3" stroke-dasharray="3 3" />`;
+        html += `<text x="${tx.toFixed(1)}" y="${padT - 7}" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="700">最新 ${series[todayIdx].d}</text>`;
       }
 
-      if (showV1) {
-        const v1Pts = series.map((p, i) => p.v1 != null ? `${xAt(i).toFixed(1)},${yAt(p.v1).toFixed(1)}` : null).filter(Boolean);
-        html += `<polyline fill="none" stroke="var(--muted)" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="2 3" points="${v1Pts.join(' ')}" />`;
+      if (showOld) {
+        const v2Pts = series.map((p, i) => p.v2 != null ? `${xAt(i).toFixed(1)},${yAt(p.v2).toFixed(1)}` : null).filter(Boolean);
+        html += `<polyline fill="none" stroke="var(--muted)" stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="2 3" points="${v2Pts.join(' ')}" />`;
       }
 
-      const v2Pts = series.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.v2).toFixed(1)}`);
-      html += `<polyline fill="none" stroke="var(--chart-pred)" stroke-width="2.4" stroke-dasharray="6 4" points="${v2Pts.join(' ')}" />`;
+      const v3Pts = series.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.v3).toFixed(1)}`);
+      html += `<polyline fill="none" stroke="var(--chart-pred)" stroke-width="2.4" stroke-dasharray="6 4" points="${v3Pts.join(' ')}" />`;
 
       const actPts = series.map((p, i) => p.a != null ? `${xAt(i).toFixed(1)},${yAt(p.a).toFixed(1)}` : null).filter(Boolean);
       html += `<polyline fill="none" stroke="var(--chart-actual)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" points="${actPts.join(' ')}" />`;
 
-      const friIdx = series.findIndex(p => p.d === '12/11');
-      if (friIdx >= 0) {
-        html += `<circle cx="${xAt(friIdx).toFixed(1)}" cy="${yAt(series[friIdx].v2).toFixed(1)}" r="5" fill="var(--primary)" stroke="var(--card)" stroke-width="2" />`;
+      // Highlight Best Predicted Buy Point
+      if (bestIdx >= 0) {
+        const bx = xAt(bestIdx), by = yAt(series[bestIdx].v3);
+        html += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="var(--primary)" stroke="var(--card)" stroke-width="2" />`;
+        html += `<text x="${Math.min(W - padR - 26, Math.max(padL + 26, bx)).toFixed(1)}" y="${Math.min(H - padB - 6, by + 17).toFixed(1)}" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="800">★買點${series[bestIdx].d}</text>`;
+      }
+
+      // Highlight Fallback Monday if visible
+      if (fallbackIdx >= 0) {
+        const fx = xAt(fallbackIdx), fy = yAt(series[fallbackIdx].v3);
+        html += `<circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--card)" stroke-width="1.8" />`;
       }
 
       const sp = series[selectedIdx];
@@ -701,7 +928,7 @@
       if (sp.a != null) {
         html += `<circle cx="${sx.toFixed(1)}" cy="${yAt(sp.a).toFixed(1)}" r="4.5" fill="var(--chart-actual)" stroke="var(--card)" stroke-width="2" />`;
       }
-      html += `<circle cx="${sx.toFixed(1)}" cy="${yAt(sp.v2).toFixed(1)}" r="4.5" fill="var(--chart-pred)" stroke="var(--card)" stroke-width="2" />`;
+      html += `<circle cx="${sx.toFixed(1)}" cy="${yAt(sp.v3).toFixed(1)}" r="4.5" fill="var(--chart-pred)" stroke="var(--card)" stroke-width="2" />`;
 
       const step = activeRange === 'week' ? 2 : Math.ceil(series.length / 5);
       series.forEach((p, i) => {
@@ -718,7 +945,7 @@
       });
 
       svg.innerHTML = html;
-      updateReadout(sp);
+      updateReadout(sp, latestIso, bestIso, fallbackIso);
 
       svg.querySelectorAll('.hit-zone').forEach(el => {
         const pick = () => {
@@ -739,19 +966,26 @@
     document.getElementById('tabMonth').addEventListener('click', () => {
       activeRange = 'month'; selectedIdx = null; renderChart();
     });
-    document.getElementById('toggleV1').addEventListener('change', e => {
-      showV1 = e.target.checked; renderChart();
+    document.getElementById('toggleOld').addEventListener('change', e => {
+      showOld = e.target.checked; renderChart();
     });
 
     document.getElementById('copyWifeBtn').addEventListener('click', async () => {
-      const url = window.location.href;
+      if (!APP_DATA) return;
+      const m = APP_DATA.meta;
+      const p = APP_DATA.next_buy_plan;
+      const v = APP_DATA.validity;
+      const url = window.location.href.split('?')[0];
       const msg = [
-        '💛 我們家的 0050 每週存股小卡（12/09 更新）',
-        '• 最佳買進時間：每週五 中午 12:00～13:00（忙就改週一中午）',
-        '• 目前價格：90.45 元（比上週 99.2 便宜約 8.8%）',
-        '• 本週重點：明天 12/10 Fed 決議＋台積電除息，本週五 12/11 中午再買更安心！',
-        '• 完整折線圖與一週／一個月趨勢：' + url
+        `💛 我們家的 0050 智慧存股卡（${m.updated_at} 自動更新）`,
+        `• 最新收盤：${m.latest_close.toFixed(2)} 元（${fmtSign(m.latest_chg_pct)}%）`,
+        `• 🎯 下一週預測最佳買點：${p.best_md}（週${p.best_wd}）中午 ${p.best_time}`,
+        `• 建議掛單承接區間：${p.target_zone_low.toFixed(2)} ～ ${p.target_zone_high.toFixed(2)} 元`,
+        `• 🛡️ 未買到保底備案：若沒跌到目標價沒買成，改 ${p.fallback_md}（隔週一）中午 12:00 直接補買！`,
+        `• 模型有效度：${v.status_label}（平均誤差 ${v.v3_mae.toFixed(2)}元 / 區間命中率 ${v.band_hit_rate_pct}%）`,
+        `• 每日自動更新折線圖：${url}`
       ].join('\n');
+
       const btn = document.getElementById('copyWifeBtn');
       try {
         await navigator.clipboard.writeText(msg);
@@ -768,7 +1002,22 @@
       setTimeout(() => { btn.textContent = '複製給老婆'; }, 2200);
     });
 
-    renderChart();
+    async function boot() {
+      if (window.EMBEDDED_DATA) {
+        renderAll(window.EMBEDDED_DATA);
+      }
+      try {
+        const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const fresh = await res.json();
+          renderAll(fresh);
+        }
+      } catch (e) {
+        // Offline or file:// fallback already rendered via EMBEDDED_DATA
+      }
+    }
+
+    boot();
   </script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+name: Daily 0050 Model Update
+
+on:
+  schedule:
+    # 11:45 Taipei Time (Mon-Fri): Intraday pre-noon check + overnight US ADR calibration
+    - cron: '45 3 * * 1-5'
+    # 14:35 Taipei Time (Mon-Fri): Official TWSE close reconciliation & daily model recalibration
+    - cron: '35 6 * * 1-5'
+    # 09:30 Taipei Time (Saturday): Absorb Friday night US TSM/SOX close for next week's plan
+    - cron: '30 1 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest TWSE & US data and recalibrate V3 model
+        run: python3 scripts/update_model.py
+
+      - name: Commit and push updated forecast & validity metrics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json data/market_cache.json index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(data): auto-update daily 0050 model & next-week buy point"
+            git push
+          fi

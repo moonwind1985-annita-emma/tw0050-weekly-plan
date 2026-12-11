@@ -1,0 +1,3104 @@
+{
+  "tw0050": {
+    "2026-08-03": {
+      "date": "2026-08-03",
+      "open": 102.0,
+      "high": 102.7,
+      "low": 101.0,
+      "close": 102.0,
+      "vol_lots": 169497,
+      "intraday": false
+    },
+    "2026-08-04": {
+      "date": "2026-08-04",
+      "open": 100.65,
+      "high": 102.25,
+      "low": 99.75,
+      "close": 100.65,
+      "vol_lots": 121774,
+      "intraday": false
+    },
+    "2026-08-05": {
+      "date": "2026-08-05",
+      "open": 103.75,
+      "high": 104.75,
+      "low": 102.9,
+      "close": 103.8,
+      "vol_lots": 168906,
+      "intraday": false
+    },
+    "2026-08-06": {
+      "date": "2026-08-06",
+      "open": 103.25,
+      "high": 103.7,
+      "low": 102.55,
+      "close": 103.3,
+      "vol_lots": 78929,
+      "intraday": false
+    },
+    "2026-08-07": {
+      "date": "2026-08-07",
+      "open": 103.8,
+      "high": 104.0,
+      "low": 102.05,
+      "close": 102.85,
+      "vol_lots": 69374,
+      "intraday": false
+    },
+    "2026-08-10": {
+      "date": "2026-08-10",
+      "open": 103.9,
+      "high": 104.75,
+      "low": 103.5,
+      "close": 104.25,
+      "vol_lots": 82086,
+      "intraday": false
+    },
+    "2026-08-11": {
+      "date": "2026-08-11",
+      "open": 104.05,
+      "high": 104.85,
+      "low": 103.4,
+      "close": 104.6,
+      "vol_lots": 69314,
+      "intraday": false
+    },
+    "2026-08-12": {
+      "date": "2026-08-12",
+      "open": 105.0,
+      "high": 105.25,
+      "low": 104.45,
+      "close": 105.2,
+      "vol_lots": 64991,
+      "intraday": false
+    },
+    "2026-08-13": {
+      "date": "2026-08-13",
+      "open": 106.55,
+      "high": 107.0,
+      "low": 106.15,
+      "close": 106.7,
+      "vol_lots": 89418,
+      "intraday": false
+    },
+    "2026-08-14": {
+      "date": "2026-08-14",
+      "open": 107.1,
+      "high": 107.5,
+      "low": 106.05,
+      "close": 106.4,
+      "vol_lots": 81956,
+      "intraday": false
+    },
+    "2026-08-17": {
+      "date": "2026-08-17",
+      "open": 106.4,
+      "high": 106.95,
+      "low": 106.0,
+      "close": 106.45,
+      "vol_lots": 58016,
+      "intraday": false
+    },
+    "2026-08-18": {
+      "date": "2026-08-18",
+      "open": 106.45,
+      "high": 106.45,
+      "low": 104.85,
+      "close": 104.9,
+      "vol_lots": 66471,
+      "intraday": false
+    },
+    "2026-08-19": {
+      "date": "2026-08-19",
+      "open": 103.05,
+      "high": 103.85,
+      "low": 102.7,
+      "close": 103.1,
+      "vol_lots": 100819,
+      "intraday": false
+    },
+    "2026-08-20": {
+      "date": "2026-08-20",
+      "open": 104.2,
+      "high": 104.25,
+      "low": 102.95,
+      "close": 103.8,
+      "vol_lots": 43382,
+      "intraday": false
+    },
+    "2026-08-21": {
+      "date": "2026-08-21",
+      "open": 103.8,
+      "high": 104.8,
+      "low": 103.2,
+      "close": 104.65,
+      "vol_lots": 41341,
+      "intraday": false
+    },
+    "2026-08-24": {
+      "date": "2026-08-24",
+      "open": 104.65,
+      "high": 104.8,
+      "low": 103.8,
+      "close": 103.8,
+      "vol_lots": 44714,
+      "intraday": false
+    },
+    "2026-08-25": {
+      "date": "2026-08-25",
+      "open": 102.9,
+      "high": 104.4,
+      "low": 102.4,
+      "close": 104.4,
+      "vol_lots": 61162,
+      "intraday": false
+    },
+    "2026-08-26": {
+      "date": "2026-08-26",
+      "open": 104.1,
+      "high": 106.05,
+      "low": 103.5,
+      "close": 105.9,
+      "vol_lots": 88919,
+      "intraday": false
+    },
+    "2026-08-27": {
+      "date": "2026-08-27",
+      "open": 106.5,
+      "high": 107.0,
+      "low": 105.9,
+      "close": 106.05,
+      "vol_lots": 76016,
+      "intraday": false
+    },
+    "2026-08-28": {
+      "date": "2026-08-28",
+      "open": 107.1,
+      "high": 107.35,
+      "low": 106.7,
+      "close": 106.95,
+      "vol_lots": 78159,
+      "intraday": false
+    },
+    "2026-08-31": {
+      "date": "2026-08-31",
+      "open": 105.6,
+      "high": 106.25,
+      "low": 105.0,
+      "close": 106.25,
+      "vol_lots": 69133,
+      "intraday": false
+    },
+    "2026-09-01": {
+      "date": "2026-09-01",
+      "open": 106.5,
+      "high": 108.7,
+      "low": 106.5,
+      "close": 108.45,
+      "vol_lots": 111067,
+      "intraday": false
+    },
+    "2026-09-02": {
+      "date": "2026-09-02",
+      "open": 107.5,
+      "high": 107.85,
+      "low": 106.65,
+      "close": 106.8,
+      "vol_lots": 67681,
+      "intraday": false
+    },
+    "2026-09-03": {
+      "date": "2026-09-03",
+      "open": 106.9,
+      "high": 107.4,
+      "low": 106.15,
+      "close": 106.2,
+      "vol_lots": 48818,
+      "intraday": false
+    },
+    "2026-09-04": {
+      "date": "2026-09-04",
+      "open": 107.7,
+      "high": 108.0,
+      "low": 106.85,
+      "close": 107.9,
+      "vol_lots": 46706,
+      "intraday": false
+    },
+    "2026-09-07": {
+      "date": "2026-09-07",
+      "open": 109.05,
+      "high": 110.0,
+      "low": 108.85,
+      "close": 109.9,
+      "vol_lots": 108677,
+      "intraday": false
+    },
+    "2026-09-08": {
+      "date": "2026-09-08",
+      "open": 110.0,
+      "high": 110.75,
+      "low": 109.55,
+      "close": 109.65,
+      "vol_lots": 75243,
+      "intraday": false
+    },
+    "2026-09-09": {
+      "date": "2026-09-09",
+      "open": 109.95,
+      "high": 110.6,
+      "low": 109.5,
+      "close": 109.65,
+      "vol_lots": 46101,
+      "intraday": false
+    },
+    "2026-09-10": {
+      "date": "2026-09-10",
+      "open": 108.6,
+      "high": 109.15,
+      "low": 108.4,
+      "close": 109.15,
+      "vol_lots": 45765,
+      "intraday": false
+    },
+    "2026-09-11": {
+      "date": "2026-09-11",
+      "open": 107.4,
+      "high": 108.0,
+      "low": 106.9,
+      "close": 107.7,
+      "vol_lots": 102009,
+      "intraday": false
+    },
+    "2026-09-14": {
+      "date": "2026-09-14",
+      "open": 106.3,
+      "high": 107.15,
+      "low": 105.85,
+      "close": 106.9,
+      "vol_lots": 91951,
+      "intraday": false
+    },
+    "2026-09-15": {
+      "date": "2026-09-15",
+      "open": 106.75,
+      "high": 106.95,
+      "low": 106.15,
+      "close": 106.25,
+      "vol_lots": 63373,
+      "intraday": false
+    },
+    "2026-09-16": {
+      "date": "2026-09-16",
+      "open": 106.15,
+      "high": 107.4,
+      "low": 106.15,
+      "close": 106.9,
+      "vol_lots": 72447,
+      "intraday": false
+    },
+    "2026-09-17": {
+      "date": "2026-09-17",
+      "open": 107.9,
+      "high": 109.2,
+      "low": 107.85,
+      "close": 108.05,
+      "vol_lots": 49932,
+      "intraday": false
+    },
+    "2026-09-18": {
+      "date": "2026-09-18",
+      "open": 109.6,
+      "high": 109.95,
+      "low": 108.85,
+      "close": 109.85,
+      "vol_lots": 86731,
+      "intraday": false
+    },
+    "2026-09-21": {
+      "date": "2026-09-21",
+      "open": 109.9,
+      "high": 111.45,
+      "low": 109.85,
+      "close": 111.35,
+      "vol_lots": 119595,
+      "intraday": false
+    },
+    "2026-09-22": {
+      "date": "2026-09-22",
+      "open": 113.35,
+      "high": 113.75,
+      "low": 111.85,
+      "close": 111.85,
+      "vol_lots": 84310,
+      "intraday": false
+    },
+    "2026-09-23": {
+      "date": "2026-09-23",
+      "open": 112.8,
+      "high": 113.15,
+      "low": 112.3,
+      "close": 112.45,
+      "vol_lots": 58059,
+      "intraday": false
+    },
+    "2026-09-24": {
+      "date": "2026-09-24",
+      "open": 112.0,
+      "high": 112.45,
+      "low": 111.75,
+      "close": 112.4,
+      "vol_lots": 70488,
+      "intraday": false
+    },
+    "2026-09-29": {
+      "date": "2026-09-29",
+      "open": 111.8,
+      "high": 112.25,
+      "low": 111.05,
+      "close": 111.3,
+      "vol_lots": 110506,
+      "intraday": false
+    },
+    "2026-09-30": {
+      "date": "2026-09-30",
+      "open": 112.5,
+      "high": 113.05,
+      "low": 112.05,
+      "close": 112.05,
+      "vol_lots": 60952,
+      "intraday": false
+    },
+    "2026-10-01": {
+      "date": "2026-10-01",
+      "open": 112.2,
+      "high": 112.9,
+      "low": 111.7,
+      "close": 112.9,
+      "vol_lots": 55443,
+      "intraday": false
+    },
+    "2026-10-02": {
+      "date": "2026-10-02",
+      "open": 112.85,
+      "high": 112.95,
+      "low": 112.3,
+      "close": 112.8,
+      "vol_lots": 68968,
+      "intraday": false
+    },
+    "2026-10-05": {
+      "date": "2026-10-05",
+      "open": 115.75,
+      "high": 116.15,
+      "low": 115.25,
+      "close": 115.95,
+      "vol_lots": 102872,
+      "intraday": false
+    },
+    "2026-10-06": {
+      "date": "2026-10-06",
+      "open": 116.3,
+      "high": 116.6,
+      "low": 115.7,
+      "close": 116.5,
+      "vol_lots": 70946,
+      "intraday": false
+    },
+    "2026-10-07": {
+      "date": "2026-10-07",
+      "open": 116.15,
+      "high": 116.55,
+      "low": 115.95,
+      "close": 116.05,
+      "vol_lots": 61572,
+      "intraday": false
+    },
+    "2026-10-08": {
+      "date": "2026-10-08",
+      "open": 115.35,
+      "high": 115.55,
+      "low": 114.9,
+      "close": 114.95,
+      "vol_lots": 99878,
+      "intraday": false
+    },
+    "2026-10-12": {
+      "date": "2026-10-12",
+      "open": 114.2,
+      "high": 114.95,
+      "low": 113.4,
+      "close": 114.8,
+      "vol_lots": 106349,
+      "intraday": false
+    },
+    "2026-10-13": {
+      "date": "2026-10-13",
+      "open": 112.55,
+      "high": 113.2,
+      "low": 111.9,
+      "close": 112.4,
+      "vol_lots": 242071,
+      "intraday": false
+    },
+    "2026-10-14": {
+      "date": "2026-10-14",
+      "open": 113.0,
+      "high": 113.75,
+      "low": 112.75,
+      "close": 113.0,
+      "vol_lots": 64110,
+      "intraday": false
+    },
+    "2026-10-15": {
+      "date": "2026-10-15",
+      "open": 110.15,
+      "high": 110.15,
+      "low": 108.55,
+      "close": 108.9,
+      "vol_lots": 453386,
+      "intraday": false
+    },
+    "2026-10-16": {
+      "date": "2026-10-16",
+      "open": 109.45,
+      "high": 109.7,
+      "low": 108.9,
+      "close": 109.0,
+      "vol_lots": 122161,
+      "intraday": false
+    },
+    "2026-10-19": {
+      "date": "2026-10-19",
+      "open": 107.45,
+      "high": 108.3,
+      "low": 107.1,
+      "close": 108.15,
+      "vol_lots": 165407,
+      "intraday": false
+    },
+    "2026-10-20": {
+      "date": "2026-10-20",
+      "open": 107.65,
+      "high": 108.3,
+      "low": 107.05,
+      "close": 107.25,
+      "vol_lots": 123087,
+      "intraday": false
+    },
+    "2026-10-21": {
+      "date": "2026-10-21",
+      "open": 108.8,
+      "high": 109.2,
+      "low": 107.6,
+      "close": 108.15,
+      "vol_lots": 83302,
+      "intraday": false
+    },
+    "2026-10-22": {
+      "date": "2026-10-22",
+      "open": 108.95,
+      "high": 109.15,
+      "low": 106.75,
+      "close": 106.9,
+      "vol_lots": 132442,
+      "intraday": false
+    },
+    "2026-10-27": {
+      "date": "2026-10-27",
+      "open": 107.1,
+      "high": 107.55,
+      "low": 105.8,
+      "close": 106.6,
+      "vol_lots": 153500,
+      "intraday": false
+    },
+    "2026-10-28": {
+      "date": "2026-10-28",
+      "open": 108.35,
+      "high": 108.65,
+      "low": 107.8,
+      "close": 108.65,
+      "vol_lots": 53628,
+      "intraday": false
+    },
+    "2026-10-29": {
+      "date": "2026-10-29",
+      "open": 108.65,
+      "high": 108.65,
+      "low": 106.6,
+      "close": 107.25,
+      "vol_lots": 86630,
+      "intraday": false
+    },
+    "2026-10-30": {
+      "date": "2026-10-30",
+      "open": 104.8,
+      "high": 105.3,
+      "low": 103.85,
+      "close": 104.95,
+      "vol_lots": 227284,
+      "intraday": false
+    },
+    "2026-11-02": {
+      "date": "2026-11-02",
+      "open": 103.4,
+      "high": 104.45,
+      "low": 103.05,
+      "close": 104.1,
+      "vol_lots": 160933,
+      "intraday": false
+    },
+    "2026-11-03": {
+      "date": "2026-11-03",
+      "open": 102.5,
+      "high": 103.35,
+      "low": 100.5,
+      "close": 100.6,
+      "vol_lots": 302407,
+      "intraday": false
+    },
+    "2026-11-04": {
+      "date": "2026-11-04",
+      "open": 101.55,
+      "high": 101.65,
+      "low": 97.55,
+      "close": 99.85,
+      "vol_lots": 447216,
+      "intraday": false
+    },
+    "2026-11-05": {
+      "date": "2026-11-05",
+      "open": 99.4,
+      "high": 99.75,
+      "low": 96.9,
+      "close": 97.15,
+      "vol_lots": 487502,
+      "intraday": false
+    },
+    "2026-11-06": {
+      "date": "2026-11-06",
+      "open": 89.95,
+      "high": 94.45,
+      "low": 87.55,
+      "close": 92.5,
+      "vol_lots": 943225,
+      "intraday": false
+    },
+    "2026-11-09": {
+      "date": "2026-11-09",
+      "open": 95.65,
+      "high": 99.0,
+      "low": 94.5,
+      "close": 97.45,
+      "vol_lots": 293980,
+      "intraday": false
+    },
+    "2026-11-10": {
+      "date": "2026-11-10",
+      "open": 99.55,
+      "high": 100.5,
+      "low": 97.8,
+      "close": 99.7,
+      "vol_lots": 192801,
+      "intraday": false
+    },
+    "2026-11-11": {
+      "date": "2026-11-11",
+      "open": 101.0,
+      "high": 103.25,
+      "low": 99.8,
+      "close": 103.2,
+      "vol_lots": 123895,
+      "intraday": false
+    },
+    "2026-11-12": {
+      "date": "2026-11-12",
+      "open": 103.5,
+      "high": 104.2,
+      "low": 100.8,
+      "close": 100.95,
+      "vol_lots": 138079,
+      "intraday": false
+    },
+    "2026-11-13": {
+      "date": "2026-11-13",
+      "open": 102.85,
+      "high": 104.4,
+      "low": 102.1,
+      "close": 102.5,
+      "vol_lots": 128607,
+      "intraday": false
+    },
+    "2026-11-16": {
+      "date": "2026-11-16",
+      "open": 101.2,
+      "high": 101.45,
+      "low": 96.45,
+      "close": 96.45,
+      "vol_lots": 357525,
+      "intraday": false
+    },
+    "2026-11-17": {
+      "date": "2026-11-17",
+      "open": 94.55,
+      "high": 97.45,
+      "low": 93.25,
+      "close": 94.0,
+      "vol_lots": 408719,
+      "intraday": false
+    },
+    "2026-11-18": {
+      "date": "2026-11-18",
+      "open": 95.7,
+      "high": 95.95,
+      "low": 92.35,
+      "close": 94.1,
+      "vol_lots": 303494,
+      "intraday": false
+    },
+    "2026-11-19": {
+      "date": "2026-11-19",
+      "open": 94.05,
+      "high": 94.5,
+      "low": 89.8,
+      "close": 90.2,
+      "vol_lots": 468405,
+      "intraday": false
+    },
+    "2026-11-20": {
+      "date": "2026-11-20",
+      "open": 87.25,
+      "high": 88.05,
+      "low": 83.95,
+      "close": 84.45,
+      "vol_lots": 874056,
+      "intraday": false
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "open": 84.4,
+      "high": 87.5,
+      "low": 83.5,
+      "close": 87.0,
+      "vol_lots": 510652,
+      "intraday": false
+    },
+    "2026-11-24": {
+      "date": "2026-11-24",
+      "open": 95.7,
+      "high": 95.7,
+      "low": 95.7,
+      "close": 95.7,
+      "vol_lots": 55101,
+      "intraday": false
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "open": 91.7,
+      "high": 91.85,
+      "low": 86.2,
+      "close": 90.3,
+      "vol_lots": 464126,
+      "intraday": false
+    },
+    "2026-11-26": {
+      "date": "2026-11-26",
+      "open": 91.6,
+      "high": 93.2,
+      "low": 90.8,
+      "close": 92.85,
+      "vol_lots": 242920,
+      "intraday": false
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "open": 92.8,
+      "high": 93.0,
+      "low": 91.6,
+      "close": 92.4,
+      "vol_lots": 111386,
+      "intraday": false
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "open": 95.35,
+      "high": 97.15,
+      "low": 94.45,
+      "close": 96.9,
+      "vol_lots": 182809,
+      "intraday": false
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "open": 97.0,
+      "high": 99.8,
+      "low": 96.75,
+      "close": 97.9,
+      "vol_lots": 158046,
+      "intraday": false
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "open": 100.0,
+      "high": 100.2,
+      "low": 96.75,
+      "close": 97.3,
+      "vol_lots": 133827,
+      "intraday": false
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "open": 97.1,
+      "high": 99.4,
+      "low": 97.0,
+      "close": 99.2,
+      "vol_lots": 94145,
+      "intraday": false
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "open": 99.75,
+      "high": 99.85,
+      "low": 96.4,
+      "close": 96.4,
+      "vol_lots": 100788,
+      "intraday": false
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "open": 94.1,
+      "high": 94.15,
+      "low": 91.65,
+      "close": 91.65,
+      "vol_lots": 218060,
+      "intraday": false
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "open": 90.4,
+      "high": 92.05,
+      "low": 90.0,
+      "close": 91.3,
+      "vol_lots": 124681,
+      "intraday": false
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "open": 90.15,
+      "high": 91.35,
+      "low": 89.95,
+      "close": 90.45,
+      "vol_lots": 92301,
+      "intraday": false
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "open": 92.75,
+      "high": 92.75,
+      "low": 90.65,
+      "close": 91.1,
+      "vol_lots": 86153,
+      "intraday": false
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "open": 87.45,
+      "high": 87.65,
+      "low": 85.7,
+      "close": 86.15,
+      "vol_lots": 388940,
+      "intraday": false
+    }
+  },
+  "tsm": {
+    "2026-06-11": {
+      "date": "2026-06-11",
+      "open": 413.26,
+      "high": 422.25,
+      "low": 408.86,
+      "close": 421.07,
+      "vol_lots": 13826,
+      "intraday": false
+    },
+    "2026-06-12": {
+      "date": "2026-06-12",
+      "open": 420.05,
+      "high": 426.94,
+      "low": 417.21,
+      "close": 423.93,
+      "vol_lots": 10362,
+      "intraday": false
+    },
+    "2026-06-15": {
+      "date": "2026-06-15",
+      "open": 438.68,
+      "high": 442.58,
+      "low": 431.93,
+      "close": 441.4,
+      "vol_lots": 11185,
+      "intraday": false
+    },
+    "2026-06-16": {
+      "date": "2026-06-16",
+      "open": 436.02,
+      "high": 440.33,
+      "low": 425.2,
+      "close": 425.83,
+      "vol_lots": 10944,
+      "intraday": false
+    },
+    "2026-06-17": {
+      "date": "2026-06-17",
+      "open": 434.75,
+      "high": 442.5,
+      "low": 431.64,
+      "close": 432.15,
+      "vol_lots": 10934,
+      "intraday": false
+    },
+    "2026-06-18": {
+      "date": "2026-06-18",
+      "open": 438.88,
+      "high": 465.22,
+      "low": 438.39,
+      "close": 462.12,
+      "vol_lots": 25817,
+      "intraday": false
+    },
+    "2026-06-22": {
+      "date": "2026-06-22",
+      "open": 476.09,
+      "high": 476.79,
+      "low": 465.17,
+      "close": 467.67,
+      "vol_lots": 13686,
+      "intraday": false
+    },
+    "2026-06-23": {
+      "date": "2026-06-23",
+      "open": 439.18,
+      "high": 447.33,
+      "low": 434.19,
+      "close": 436.39,
+      "vol_lots": 20364,
+      "intraday": false
+    },
+    "2026-06-24": {
+      "date": "2026-06-24",
+      "open": 433.98,
+      "high": 443.86,
+      "low": 432.58,
+      "close": 440.83,
+      "vol_lots": 9991,
+      "intraday": false
+    },
+    "2026-06-25": {
+      "date": "2026-06-25",
+      "open": 452.9,
+      "high": 452.9,
+      "low": 432.44,
+      "close": 434.99,
+      "vol_lots": 14770,
+      "intraday": false
+    },
+    "2026-06-26": {
+      "date": "2026-06-26",
+      "open": 425.0,
+      "high": 436.13,
+      "low": 419.19,
+      "close": 432.35,
+      "vol_lots": 17974,
+      "intraday": false
+    },
+    "2026-06-29": {
+      "date": "2026-06-29",
+      "open": 437.0,
+      "high": 456.1,
+      "low": 431.09,
+      "close": 455.1,
+      "vol_lots": 14881,
+      "intraday": false
+    },
+    "2026-06-30": {
+      "date": "2026-06-30",
+      "open": 455.61,
+      "high": 479.0,
+      "low": 453.0,
+      "close": 477.57,
+      "vol_lots": 15074,
+      "intraday": false
+    },
+    "2026-07-01": {
+      "date": "2026-07-01",
+      "open": 467.67,
+      "high": 468.51,
+      "low": 443.47,
+      "close": 444.23,
+      "vol_lots": 18535,
+      "intraday": false
+    },
+    "2026-07-02": {
+      "date": "2026-07-02",
+      "open": 450.54,
+      "high": 461.47,
+      "low": 429.5,
+      "close": 434.16,
+      "vol_lots": 18375,
+      "intraday": false
+    },
+    "2026-07-06": {
+      "date": "2026-07-06",
+      "open": 447.78,
+      "high": 460.03,
+      "low": 445.6,
+      "close": 451.79,
+      "vol_lots": 12788,
+      "intraday": false
+    },
+    "2026-07-07": {
+      "date": "2026-07-07",
+      "open": 438.02,
+      "high": 439.8,
+      "low": 428.11,
+      "close": 432.57,
+      "vol_lots": 14898,
+      "intraday": false
+    },
+    "2026-07-08": {
+      "date": "2026-07-08",
+      "open": 429.0,
+      "high": 440.49,
+      "low": 428.75,
+      "close": 436.98,
+      "vol_lots": 11411,
+      "intraday": false
+    },
+    "2026-07-09": {
+      "date": "2026-07-09",
+      "open": 446.73,
+      "high": 447.69,
+      "low": 436.39,
+      "close": 436.96,
+      "vol_lots": 11456,
+      "intraday": false
+    },
+    "2026-07-10": {
+      "date": "2026-07-10",
+      "open": 438.67,
+      "high": 439.66,
+      "low": 428.1,
+      "close": 434.11,
+      "vol_lots": 9595,
+      "intraday": false
+    },
+    "2026-07-13": {
+      "date": "2026-07-13",
+      "open": 433.82,
+      "high": 437.99,
+      "low": 420.29,
+      "close": 421.58,
+      "vol_lots": 14330,
+      "intraday": false
+    },
+    "2026-07-14": {
+      "date": "2026-07-14",
+      "open": 430.87,
+      "high": 431.06,
+      "low": 418.86,
+      "close": 420.39,
+      "vol_lots": 14279,
+      "intraday": false
+    },
+    "2026-07-15": {
+      "date": "2026-07-15",
+      "open": 425.75,
+      "high": 428.89,
+      "low": 410.75,
+      "close": 419.48,
+      "vol_lots": 17012,
+      "intraday": false
+    },
+    "2026-07-16": {
+      "date": "2026-07-16",
+      "open": 405.29,
+      "high": 415.95,
+      "low": 403.5,
+      "close": 409.74,
+      "vol_lots": 24891,
+      "intraday": false
+    },
+    "2026-07-17": {
+      "date": "2026-07-17",
+      "open": 392.12,
+      "high": 404.7,
+      "low": 386.02,
+      "close": 398.37,
+      "vol_lots": 20986,
+      "intraday": false
+    },
+    "2026-07-20": {
+      "date": "2026-07-20",
+      "open": 407.71,
+      "high": 409.89,
+      "low": 400.08,
+      "close": 402.3,
+      "vol_lots": 11654,
+      "intraday": false
+    },
+    "2026-07-21": {
+      "date": "2026-07-21",
+      "open": 418.74,
+      "high": 425.4,
+      "low": 413.56,
+      "close": 424.61,
+      "vol_lots": 18210,
+      "intraday": false
+    },
+    "2026-07-22": {
+      "date": "2026-07-22",
+      "open": 414.91,
+      "high": 424.81,
+      "low": 414.21,
+      "close": 421.21,
+      "vol_lots": 10260,
+      "intraday": false
+    },
+    "2026-07-23": {
+      "date": "2026-07-23",
+      "open": 415.84,
+      "high": 420.84,
+      "low": 411.8,
+      "close": 415.58,
+      "vol_lots": 11049,
+      "intraday": false
+    },
+    "2026-07-24": {
+      "date": "2026-07-24",
+      "open": 411.35,
+      "high": 412.92,
+      "low": 400.8,
+      "close": 403.41,
+      "vol_lots": 11525,
+      "intraday": false
+    },
+    "2026-07-27": {
+      "date": "2026-07-27",
+      "open": 406.08,
+      "high": 407.43,
+      "low": 388.8,
+      "close": 399.09,
+      "vol_lots": 17932,
+      "intraday": false
+    },
+    "2026-07-28": {
+      "date": "2026-07-28",
+      "open": 385.0,
+      "high": 395.36,
+      "low": 381.3,
+      "close": 392.31,
+      "vol_lots": 18276,
+      "intraday": false
+    },
+    "2026-07-29": {
+      "date": "2026-07-29",
+      "open": 388.08,
+      "high": 391.25,
+      "low": 372.72,
+      "close": 374.67,
+      "vol_lots": 21700,
+      "intraday": false
+    },
+    "2026-07-30": {
+      "date": "2026-07-30",
+      "open": 392.49,
+      "high": 406.77,
+      "low": 387.6,
+      "close": 403.31,
+      "vol_lots": 17474,
+      "intraday": false
+    },
+    "2026-07-31": {
+      "date": "2026-07-31",
+      "open": 419.5,
+      "high": 420.35,
+      "low": 398.8,
+      "close": 404.25,
+      "vol_lots": 11956,
+      "intraday": false
+    },
+    "2026-08-03": {
+      "date": "2026-08-03",
+      "open": 400.59,
+      "high": 407.44,
+      "low": 398.2,
+      "close": 406.11,
+      "vol_lots": 12677,
+      "intraday": false
+    },
+    "2026-08-04": {
+      "date": "2026-08-04",
+      "open": 418.0,
+      "high": 420.25,
+      "low": 412.11,
+      "close": 417.17,
+      "vol_lots": 13929,
+      "intraday": false
+    },
+    "2026-08-05": {
+      "date": "2026-08-05",
+      "open": 419.32,
+      "high": 426.3,
+      "low": 413.07,
+      "close": 414.0,
+      "vol_lots": 12790,
+      "intraday": false
+    },
+    "2026-08-06": {
+      "date": "2026-08-06",
+      "open": 409.54,
+      "high": 423.91,
+      "low": 407.99,
+      "close": 418.2,
+      "vol_lots": 10629,
+      "intraday": false
+    },
+    "2026-08-07": {
+      "date": "2026-08-07",
+      "open": 424.79,
+      "high": 424.79,
+      "low": 413.1,
+      "close": 420.04,
+      "vol_lots": 9160,
+      "intraday": false
+    },
+    "2026-08-10": {
+      "date": "2026-08-10",
+      "open": 420.34,
+      "high": 425.88,
+      "low": 416.0,
+      "close": 418.47,
+      "vol_lots": 11776,
+      "intraday": false
+    },
+    "2026-08-11": {
+      "date": "2026-08-11",
+      "open": 424.2,
+      "high": 424.9,
+      "low": 418.87,
+      "close": 422.06,
+      "vol_lots": 9704,
+      "intraday": false
+    },
+    "2026-08-12": {
+      "date": "2026-08-12",
+      "open": 432.65,
+      "high": 433.28,
+      "low": 427.02,
+      "close": 429.15,
+      "vol_lots": 9534,
+      "intraday": false
+    },
+    "2026-08-13": {
+      "date": "2026-08-13",
+      "open": 429.15,
+      "high": 436.04,
+      "low": 428.39,
+      "close": 430.49,
+      "vol_lots": 8194,
+      "intraday": false
+    },
+    "2026-08-14": {
+      "date": "2026-08-14",
+      "open": 429.2,
+      "high": 429.27,
+      "low": 424.1,
+      "close": 426.35,
+      "vol_lots": 6325,
+      "intraday": false
+    },
+    "2026-08-17": {
+      "date": "2026-08-17",
+      "open": 429.97,
+      "high": 435.71,
+      "low": 426.8,
+      "close": 430.97,
+      "vol_lots": 9479,
+      "intraday": false
+    },
+    "2026-08-18": {
+      "date": "2026-08-18",
+      "open": 417.0,
+      "high": 419.63,
+      "low": 410.77,
+      "close": 413.41,
+      "vol_lots": 14030,
+      "intraday": false
+    },
+    "2026-08-19": {
+      "date": "2026-08-19",
+      "open": 418.13,
+      "high": 419.6,
+      "low": 407.88,
+      "close": 412.09,
+      "vol_lots": 8425,
+      "intraday": false
+    },
+    "2026-08-20": {
+      "date": "2026-08-20",
+      "open": 408.6,
+      "high": 417.96,
+      "low": 407.72,
+      "close": 416.0,
+      "vol_lots": 10448,
+      "intraday": false
+    },
+    "2026-08-21": {
+      "date": "2026-08-21",
+      "open": 423.02,
+      "high": 425.68,
+      "low": 416.7,
+      "close": 418.95,
+      "vol_lots": 8947,
+      "intraday": false
+    },
+    "2026-08-24": {
+      "date": "2026-08-24",
+      "open": 413.87,
+      "high": 414.34,
+      "low": 405.15,
+      "close": 410.12,
+      "vol_lots": 10646,
+      "intraday": false
+    },
+    "2026-08-25": {
+      "date": "2026-08-25",
+      "open": 414.59,
+      "high": 419.77,
+      "low": 414.03,
+      "close": 417.41,
+      "vol_lots": 7050,
+      "intraday": false
+    },
+    "2026-08-26": {
+      "date": "2026-08-26",
+      "open": 418.45,
+      "high": 420.75,
+      "low": 414.41,
+      "close": 417.69,
+      "vol_lots": 7449,
+      "intraday": false
+    },
+    "2026-08-27": {
+      "date": "2026-08-27",
+      "open": 423.02,
+      "high": 429.64,
+      "low": 420.53,
+      "close": 427.3,
+      "vol_lots": 12750,
+      "intraday": false
+    },
+    "2026-08-28": {
+      "date": "2026-08-28",
+      "open": 427.49,
+      "high": 429.12,
+      "low": 417.32,
+      "close": 417.52,
+      "vol_lots": 8897,
+      "intraday": false
+    },
+    "2026-08-31": {
+      "date": "2026-08-31",
+      "open": 417.23,
+      "high": 423.8,
+      "low": 414.6,
+      "close": 415.32,
+      "vol_lots": 6748,
+      "intraday": false
+    },
+    "2026-09-01": {
+      "date": "2026-09-01",
+      "open": 417.8,
+      "high": 418.62,
+      "low": 412.07,
+      "close": 414.0,
+      "vol_lots": 7921,
+      "intraday": false
+    },
+    "2026-09-02": {
+      "date": "2026-09-02",
+      "open": 413.2,
+      "high": 416.5,
+      "low": 411.27,
+      "close": 415.5,
+      "vol_lots": 6301,
+      "intraday": false
+    },
+    "2026-09-03": {
+      "date": "2026-09-03",
+      "open": 413.29,
+      "high": 417.3,
+      "low": 407.82,
+      "close": 417.01,
+      "vol_lots": 7828,
+      "intraday": false
+    },
+    "2026-09-04": {
+      "date": "2026-09-04",
+      "open": 421.88,
+      "high": 429.82,
+      "low": 419.42,
+      "close": 428.91,
+      "vol_lots": 12276,
+      "intraday": false
+    },
+    "2026-09-08": {
+      "date": "2026-09-08",
+      "open": 438.02,
+      "high": 444.29,
+      "low": 433.72,
+      "close": 439.0,
+      "vol_lots": 13080,
+      "intraday": false
+    },
+    "2026-09-09": {
+      "date": "2026-09-09",
+      "open": 434.46,
+      "high": 439.4,
+      "low": 431.87,
+      "close": 435.36,
+      "vol_lots": 7499,
+      "intraday": false
+    },
+    "2026-09-10": {
+      "date": "2026-09-10",
+      "open": 426.44,
+      "high": 432.53,
+      "low": 424.05,
+      "close": 428.03,
+      "vol_lots": 8368,
+      "intraday": false
+    },
+    "2026-09-11": {
+      "date": "2026-09-11",
+      "open": 431.55,
+      "high": 435.37,
+      "low": 428.9,
+      "close": 433.24,
+      "vol_lots": 10629,
+      "intraday": false
+    },
+    "2026-09-14": {
+      "date": "2026-09-14",
+      "open": 416.01,
+      "high": 424.45,
+      "low": 416.01,
+      "close": 418.01,
+      "vol_lots": 14306,
+      "intraday": false
+    },
+    "2026-09-15": {
+      "date": "2026-09-15",
+      "open": 421.94,
+      "high": 421.94,
+      "low": 412.55,
+      "close": 413.75,
+      "vol_lots": 9453,
+      "intraday": false
+    },
+    "2026-09-16": {
+      "date": "2026-09-16",
+      "open": 418.2,
+      "high": 419.85,
+      "low": 413.88,
+      "close": 417.72,
+      "vol_lots": 10491,
+      "intraday": false
+    },
+    "2026-09-17": {
+      "date": "2026-09-17",
+      "open": 424.4,
+      "high": 430.53,
+      "low": 423.39,
+      "close": 430.26,
+      "vol_lots": 12448,
+      "intraday": false
+    },
+    "2026-09-18": {
+      "date": "2026-09-18",
+      "open": 429.04,
+      "high": 434.82,
+      "low": 428.98,
+      "close": 434.67,
+      "vol_lots": 12905,
+      "intraday": false
+    },
+    "2026-09-21": {
+      "date": "2026-09-21",
+      "open": 440.8,
+      "high": 445.72,
+      "low": 437.06,
+      "close": 445.14,
+      "vol_lots": 9943,
+      "intraday": false
+    },
+    "2026-09-22": {
+      "date": "2026-09-22",
+      "open": 441.22,
+      "high": 452.88,
+      "low": 441.2,
+      "close": 452.0,
+      "vol_lots": 11256,
+      "intraday": false
+    },
+    "2026-09-23": {
+      "date": "2026-09-23",
+      "open": 449.79,
+      "high": 450.88,
+      "low": 442.87,
+      "close": 446.57,
+      "vol_lots": 10181,
+      "intraday": false
+    },
+    "2026-09-24": {
+      "date": "2026-09-24",
+      "open": 441.8,
+      "high": 452.56,
+      "low": 440.6,
+      "close": 451.15,
+      "vol_lots": 7720,
+      "intraday": false
+    },
+    "2026-09-25": {
+      "date": "2026-09-25",
+      "open": 452.4,
+      "high": 455.03,
+      "low": 449.01,
+      "close": 450.61,
+      "vol_lots": 7752,
+      "intraday": false
+    },
+    "2026-09-28": {
+      "date": "2026-09-28",
+      "open": 448.39,
+      "high": 455.27,
+      "low": 443.11,
+      "close": 452.88,
+      "vol_lots": 7868,
+      "intraday": false
+    },
+    "2026-09-29": {
+      "date": "2026-09-29",
+      "open": 452.27,
+      "high": 459.43,
+      "low": 447.07,
+      "close": 456.94,
+      "vol_lots": 9940,
+      "intraday": false
+    },
+    "2026-09-30": {
+      "date": "2026-09-30",
+      "open": 456.74,
+      "high": 461.87,
+      "low": 454.9,
+      "close": 456.19,
+      "vol_lots": 8975,
+      "intraday": false
+    },
+    "2026-10-01": {
+      "date": "2026-10-01",
+      "open": 457.27,
+      "high": 460.42,
+      "low": 453.46,
+      "close": 459.2,
+      "vol_lots": 8214,
+      "intraday": false
+    },
+    "2026-10-02": {
+      "date": "2026-10-02",
+      "open": 465.64,
+      "high": 474.79,
+      "low": 464.1,
+      "close": 472.78,
+      "vol_lots": 9931,
+      "intraday": false
+    },
+    "2026-10-05": {
+      "date": "2026-10-05",
+      "open": 478.77,
+      "high": 487.47,
+      "low": 476.4,
+      "close": 485.8,
+      "vol_lots": 10916,
+      "intraday": false
+    },
+    "2026-10-06": {
+      "date": "2026-10-06",
+      "open": 484.23,
+      "high": 486.0,
+      "low": 481.48,
+      "close": 482.3,
+      "vol_lots": 8346,
+      "intraday": false
+    },
+    "2026-10-07": {
+      "date": "2026-10-07",
+      "open": 472.6,
+      "high": 475.8,
+      "low": 471.3,
+      "close": 472.2,
+      "vol_lots": 7305,
+      "intraday": false
+    },
+    "2026-10-08": {
+      "date": "2026-10-08",
+      "open": 466.32,
+      "high": 471.19,
+      "low": 452.88,
+      "close": 457.99,
+      "vol_lots": 13422,
+      "intraday": false
+    },
+    "2026-10-09": {
+      "date": "2026-10-09",
+      "open": 464.21,
+      "high": 464.83,
+      "low": 449.75,
+      "close": 453.31,
+      "vol_lots": 9242,
+      "intraday": false
+    },
+    "2026-10-12": {
+      "date": "2026-10-12",
+      "open": 453.55,
+      "high": 454.4,
+      "low": 444.35,
+      "close": 444.35,
+      "vol_lots": 8867,
+      "intraday": false
+    },
+    "2026-10-13": {
+      "date": "2026-10-13",
+      "open": 439.52,
+      "high": 445.5,
+      "low": 437.4,
+      "close": 445.12,
+      "vol_lots": 8581,
+      "intraday": false
+    },
+    "2026-10-14": {
+      "date": "2026-10-14",
+      "open": 436.25,
+      "high": 440.39,
+      "low": 428.06,
+      "close": 430.0,
+      "vol_lots": 15167,
+      "intraday": false
+    },
+    "2026-10-15": {
+      "date": "2026-10-15",
+      "open": 415.17,
+      "high": 423.66,
+      "low": 407.13,
+      "close": 422.25,
+      "vol_lots": 22446,
+      "intraday": false
+    },
+    "2026-10-16": {
+      "date": "2026-10-16",
+      "open": 421.22,
+      "high": 421.5,
+      "low": 410.58,
+      "close": 412.61,
+      "vol_lots": 16675,
+      "intraday": false
+    },
+    "2026-10-19": {
+      "date": "2026-10-19",
+      "open": 421.66,
+      "high": 427.16,
+      "low": 415.5,
+      "close": 420.22,
+      "vol_lots": 12354,
+      "intraday": false
+    },
+    "2026-10-20": {
+      "date": "2026-10-20",
+      "open": 416.29,
+      "high": 428.21,
+      "low": 416.12,
+      "close": 425.08,
+      "vol_lots": 12539,
+      "intraday": false
+    },
+    "2026-10-21": {
+      "date": "2026-10-21",
+      "open": 433.14,
+      "high": 435.16,
+      "low": 423.74,
+      "close": 431.89,
+      "vol_lots": 10721,
+      "intraday": false
+    },
+    "2026-10-22": {
+      "date": "2026-10-22",
+      "open": 419.39,
+      "high": 421.91,
+      "low": 410.22,
+      "close": 412.35,
+      "vol_lots": 16475,
+      "intraday": false
+    },
+    "2026-10-23": {
+      "date": "2026-10-23",
+      "open": 412.29,
+      "high": 421.31,
+      "low": 411.11,
+      "close": 418.51,
+      "vol_lots": 9494,
+      "intraday": false
+    },
+    "2026-10-26": {
+      "date": "2026-10-26",
+      "open": 418.07,
+      "high": 428.85,
+      "low": 417.72,
+      "close": 424.37,
+      "vol_lots": 9627,
+      "intraday": false
+    },
+    "2026-10-27": {
+      "date": "2026-10-27",
+      "open": 427.16,
+      "high": 438.58,
+      "low": 426.0,
+      "close": 436.87,
+      "vol_lots": 9022,
+      "intraday": false
+    },
+    "2026-10-28": {
+      "date": "2026-10-28",
+      "open": 438.24,
+      "high": 440.88,
+      "low": 436.84,
+      "close": 439.51,
+      "vol_lots": 8037,
+      "intraday": false
+    },
+    "2026-10-29": {
+      "date": "2026-10-29",
+      "open": 431.69,
+      "high": 436.24,
+      "low": 428.43,
+      "close": 431.81,
+      "vol_lots": 8466,
+      "intraday": false
+    },
+    "2026-10-30": {
+      "date": "2026-10-30",
+      "open": 414.08,
+      "high": 418.09,
+      "low": 400.12,
+      "close": 406.13,
+      "vol_lots": 21971,
+      "intraday": false
+    },
+    "2026-11-02": {
+      "date": "2026-11-02",
+      "open": 412.52,
+      "high": 414.76,
+      "low": 398.29,
+      "close": 398.63,
+      "vol_lots": 13191,
+      "intraday": false
+    },
+    "2026-11-03": {
+      "date": "2026-11-03",
+      "open": 404.99,
+      "high": 408.37,
+      "low": 403.03,
+      "close": 404.8,
+      "vol_lots": 9421,
+      "intraday": false
+    },
+    "2026-11-04": {
+      "date": "2026-11-04",
+      "open": 400.64,
+      "high": 410.59,
+      "low": 391.61,
+      "close": 395.75,
+      "vol_lots": 14516,
+      "intraday": false
+    },
+    "2026-11-05": {
+      "date": "2026-11-05",
+      "open": 379.75,
+      "high": 380.78,
+      "low": 351.19,
+      "close": 353.1,
+      "vol_lots": 43031,
+      "intraday": false
+    },
+    "2026-11-06": {
+      "date": "2026-11-06",
+      "open": 380.56,
+      "high": 380.72,
+      "low": 367.95,
+      "close": 375.44,
+      "vol_lots": 23842,
+      "intraday": false
+    },
+    "2026-11-09": {
+      "date": "2026-11-09",
+      "open": 382.5,
+      "high": 394.39,
+      "low": 380.33,
+      "close": 388.62,
+      "vol_lots": 15644,
+      "intraday": false
+    },
+    "2026-11-10": {
+      "date": "2026-11-10",
+      "open": 388.42,
+      "high": 400.21,
+      "low": 387.2,
+      "close": 396.48,
+      "vol_lots": 14434,
+      "intraday": false
+    },
+    "2026-11-11": {
+      "date": "2026-11-11",
+      "open": 415.25,
+      "high": 416.8,
+      "low": 407.03,
+      "close": 413.35,
+      "vol_lots": 14513,
+      "intraday": false
+    },
+    "2026-11-12": {
+      "date": "2026-11-12",
+      "open": 394.62,
+      "high": 411.77,
+      "low": 393.91,
+      "close": 405.49,
+      "vol_lots": 11390,
+      "intraday": false
+    },
+    "2026-11-13": {
+      "date": "2026-11-13",
+      "open": 407.6,
+      "high": 408.09,
+      "low": 391.5,
+      "close": 398.73,
+      "vol_lots": 10745,
+      "intraday": false
+    },
+    "2026-11-16": {
+      "date": "2026-11-16",
+      "open": 379.59,
+      "high": 385.47,
+      "low": 372.46,
+      "close": 373.45,
+      "vol_lots": 19650,
+      "intraday": false
+    },
+    "2026-11-17": {
+      "date": "2026-11-17",
+      "open": 372.18,
+      "high": 373.1,
+      "low": 353.5,
+      "close": 359.69,
+      "vol_lots": 25241,
+      "intraday": false
+    },
+    "2026-11-18": {
+      "date": "2026-11-18",
+      "open": 368.05,
+      "high": 368.85,
+      "low": 356.77,
+      "close": 362.62,
+      "vol_lots": 12128,
+      "intraday": false
+    },
+    "2026-11-19": {
+      "date": "2026-11-19",
+      "open": 369.56,
+      "high": 374.77,
+      "low": 351.14,
+      "close": 352.09,
+      "vol_lots": 18016,
+      "intraday": false
+    },
+    "2026-11-20": {
+      "date": "2026-11-20",
+      "open": 338.24,
+      "high": 343.75,
+      "low": 318.48,
+      "close": 318.71,
+      "vol_lots": 37271,
+      "intraday": false
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "open": 385.49,
+      "high": 386.9,
+      "low": 361.66,
+      "close": 363.6,
+      "vol_lots": 31668,
+      "intraday": false
+    },
+    "2026-11-24": {
+      "date": "2026-11-24",
+      "open": 356.47,
+      "high": 357.2,
+      "low": 339.73,
+      "close": 349.2,
+      "vol_lots": 17257,
+      "intraday": false
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "open": 329.13,
+      "high": 343.17,
+      "low": 321.1,
+      "close": 342.34,
+      "vol_lots": 22861,
+      "intraday": false
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "open": 352.64,
+      "high": 354.36,
+      "low": 344.6,
+      "close": 353.34,
+      "vol_lots": 9487,
+      "intraday": false
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "open": 366.0,
+      "high": 369.69,
+      "low": 362.8,
+      "close": 365.37,
+      "vol_lots": 17360,
+      "intraday": false
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "open": 371.36,
+      "high": 379.24,
+      "low": 367.9,
+      "close": 378.32,
+      "vol_lots": 13854,
+      "intraday": false
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "open": 373.02,
+      "high": 375.7,
+      "low": 365.51,
+      "close": 370.61,
+      "vol_lots": 8785,
+      "intraday": false
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "open": 372.26,
+      "high": 381.87,
+      "low": 372.13,
+      "close": 376.05,
+      "vol_lots": 9660,
+      "intraday": false
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "open": 360.42,
+      "high": 363.93,
+      "low": 356.34,
+      "close": 358.41,
+      "vol_lots": 13954,
+      "intraday": false
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "open": 342.97,
+      "high": 346.25,
+      "low": 337.67,
+      "close": 340.8,
+      "vol_lots": 20389,
+      "intraday": false
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "open": 343.35,
+      "high": 347.65,
+      "low": 337.42,
+      "close": 337.64,
+      "vol_lots": 13454,
+      "intraday": false
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "open": 338.88,
+      "high": 342.3,
+      "low": 332.3,
+      "close": 341.43,
+      "vol_lots": 15806,
+      "intraday": false
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "open": 334.5,
+      "high": 340.58,
+      "low": 323.66,
+      "close": 324.26,
+      "vol_lots": 21856,
+      "intraday": false
+    }
+  },
+  "sox": {
+    "2026-06-11": {
+      "date": "2026-06-11",
+      "open": 12506.65,
+      "high": 13194.28,
+      "low": 12475.23,
+      "close": 13171.44,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-12": {
+      "date": "2026-06-12",
+      "open": 13053.93,
+      "high": 13513.44,
+      "low": 12986.06,
+      "close": 13371.47,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-15": {
+      "date": "2026-06-15",
+      "open": 13901.24,
+      "high": 14134.6,
+      "low": 13860.32,
+      "close": 14099.62,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-16": {
+      "date": "2026-06-16",
+      "open": 13968.28,
+      "high": 14133.6,
+      "low": 13291.75,
+      "close": 13294.22,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-17": {
+      "date": "2026-06-17",
+      "open": 13694.01,
+      "high": 13965.6,
+      "low": 13471.22,
+      "close": 13477.07,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-18": {
+      "date": "2026-06-18",
+      "open": 14084.76,
+      "high": 14461.79,
+      "low": 14062.28,
+      "close": 14341.78,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-22": {
+      "date": "2026-06-22",
+      "open": 14607.05,
+      "high": 14655.29,
+      "low": 14393.89,
+      "close": 14634.72,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-23": {
+      "date": "2026-06-23",
+      "open": 13586.29,
+      "high": 13857.16,
+      "low": 13374.44,
+      "close": 13482.51,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-24": {
+      "date": "2026-06-24",
+      "open": 13484.17,
+      "high": 13597.38,
+      "low": 13115.83,
+      "close": 13458.2,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-25": {
+      "date": "2026-06-25",
+      "open": 14156.43,
+      "high": 14194.68,
+      "low": 13379.94,
+      "close": 13940.87,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-26": {
+      "date": "2026-06-26",
+      "open": 13419.14,
+      "high": 13519.55,
+      "low": 13159.24,
+      "close": 13203.57,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-29": {
+      "date": "2026-06-29",
+      "open": 13241.97,
+      "high": 13733.35,
+      "low": 12782.53,
+      "close": 13709.66,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-06-30": {
+      "date": "2026-06-30",
+      "open": 13787.92,
+      "high": 14332.76,
+      "low": 13750.67,
+      "close": 14246.96,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-01": {
+      "date": "2026-07-01",
+      "open": 13718.08,
+      "high": 13844.42,
+      "low": 13322.63,
+      "close": 13353.28,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-02": {
+      "date": "2026-07-02",
+      "open": 13268.22,
+      "high": 13526.72,
+      "low": 12374.41,
+      "close": 12626.22,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-06": {
+      "date": "2026-07-06",
+      "open": 12914.47,
+      "high": 13252.54,
+      "low": 12890.62,
+      "close": 12900.14,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-07": {
+      "date": "2026-07-07",
+      "open": 12375.86,
+      "high": 12417.51,
+      "low": 11960.84,
+      "close": 12300.52,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-08": {
+      "date": "2026-07-08",
+      "open": 12277.28,
+      "high": 12615.37,
+      "low": 12215.22,
+      "close": 12574.97,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-09": {
+      "date": "2026-07-09",
+      "open": 13119.41,
+      "high": 13249.07,
+      "low": 12915.54,
+      "close": 12960.0,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-10": {
+      "date": "2026-07-10",
+      "open": 12779.22,
+      "high": 13065.02,
+      "low": 12656.87,
+      "close": 12967.16,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-13": {
+      "date": "2026-07-13",
+      "open": 12563.63,
+      "high": 12646.78,
+      "low": 12289.05,
+      "close": 12347.78,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-14": {
+      "date": "2026-07-14",
+      "open": 12837.38,
+      "high": 12846.29,
+      "low": 12489.54,
+      "close": 12661.93,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-15": {
+      "date": "2026-07-15",
+      "open": 12774.43,
+      "high": 12785.4,
+      "low": 12022.94,
+      "close": 12398.89,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-16": {
+      "date": "2026-07-16",
+      "open": 12114.97,
+      "high": 12191.41,
+      "low": 11768.96,
+      "close": 11867.5,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-17": {
+      "date": "2026-07-17",
+      "open": 11485.89,
+      "high": 11939.44,
+      "low": 11194.6,
+      "close": 11673.89,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-20": {
+      "date": "2026-07-20",
+      "open": 11952.7,
+      "high": 12071.83,
+      "low": 11718.21,
+      "close": 11743.85,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-21": {
+      "date": "2026-07-21",
+      "open": 12311.28,
+      "high": 12404.11,
+      "low": 12085.99,
+      "close": 12356.16,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-22": {
+      "date": "2026-07-22",
+      "open": 12123.32,
+      "high": 12525.71,
+      "low": 12113.95,
+      "close": 12410.67,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-23": {
+      "date": "2026-07-23",
+      "open": 12235.8,
+      "high": 12480.88,
+      "low": 12188.05,
+      "close": 12343.84,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-24": {
+      "date": "2026-07-24",
+      "open": 12131.29,
+      "high": 12261.52,
+      "low": 11711.39,
+      "close": 11818.88,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-27": {
+      "date": "2026-07-27",
+      "open": 11888.9,
+      "high": 11949.46,
+      "low": 11217.35,
+      "close": 11554.88,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-28": {
+      "date": "2026-07-28",
+      "open": 11150.04,
+      "high": 11187.44,
+      "low": 10799.84,
+      "close": 11035.68,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-29": {
+      "date": "2026-07-29",
+      "open": 11011.87,
+      "high": 11125.05,
+      "low": 10445.44,
+      "close": 10447.49,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-30": {
+      "date": "2026-07-30",
+      "open": 11085.96,
+      "high": 11406.82,
+      "low": 10963.89,
+      "close": 11302.99,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-07-31": {
+      "date": "2026-07-31",
+      "open": 11715.46,
+      "high": 11885.74,
+      "low": 11231.79,
+      "close": 11311.08,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-03": {
+      "date": "2026-08-03",
+      "open": 11046.09,
+      "high": 11495.28,
+      "low": 10922.31,
+      "close": 11430.35,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-04": {
+      "date": "2026-08-04",
+      "open": 11834.77,
+      "high": 12258.08,
+      "low": 11834.77,
+      "close": 12179.26,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-05": {
+      "date": "2026-08-05",
+      "open": 12141.69,
+      "high": 12361.25,
+      "low": 11979.94,
+      "close": 12008.88,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-06": {
+      "date": "2026-08-06",
+      "open": 11825.86,
+      "high": 12288.56,
+      "low": 11707.78,
+      "close": 12048.69,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-07": {
+      "date": "2026-08-07",
+      "open": 12299.98,
+      "high": 12425.74,
+      "low": 12082.63,
+      "close": 12356.79,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-10": {
+      "date": "2026-08-10",
+      "open": 12424.67,
+      "high": 12432.94,
+      "low": 11992.95,
+      "close": 11993.86,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-11": {
+      "date": "2026-08-11",
+      "open": 12135.41,
+      "high": 12204.46,
+      "low": 12006.51,
+      "close": 12098.47,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-12": {
+      "date": "2026-08-12",
+      "open": 12518.94,
+      "high": 12531.76,
+      "low": 12386.31,
+      "close": 12399.38,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-13": {
+      "date": "2026-08-13",
+      "open": 12413.97,
+      "high": 12704.38,
+      "low": 12398.82,
+      "close": 12456.0,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-14": {
+      "date": "2026-08-14",
+      "open": 12440.5,
+      "high": 12495.15,
+      "low": 12269.44,
+      "close": 12417.05,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-17": {
+      "date": "2026-08-17",
+      "open": 12615.71,
+      "high": 12770.71,
+      "low": 12548.76,
+      "close": 12621.0,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-18": {
+      "date": "2026-08-18",
+      "open": 12166.12,
+      "high": 12228.06,
+      "low": 11828.46,
+      "close": 11992.46,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-19": {
+      "date": "2026-08-19",
+      "open": 12063.85,
+      "high": 12138.51,
+      "low": 11633.8,
+      "close": 11738.23,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-20": {
+      "date": "2026-08-20",
+      "open": 11762.11,
+      "high": 11863.72,
+      "low": 11649.47,
+      "close": 11800.02,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-21": {
+      "date": "2026-08-21",
+      "open": 11901.79,
+      "high": 11943.96,
+      "low": 11631.72,
+      "close": 11740.37,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-24": {
+      "date": "2026-08-24",
+      "open": 11513.88,
+      "high": 11513.88,
+      "low": 11263.34,
+      "close": 11423.17,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-25": {
+      "date": "2026-08-25",
+      "open": 11583.05,
+      "high": 11708.13,
+      "low": 11494.78,
+      "close": 11588.04,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-26": {
+      "date": "2026-08-26",
+      "open": 11564.43,
+      "high": 11632.43,
+      "low": 11471.03,
+      "close": 11611.24,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-27": {
+      "date": "2026-08-27",
+      "open": 11870.16,
+      "high": 11910.03,
+      "low": 11690.19,
+      "close": 11882.17,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-28": {
+      "date": "2026-08-28",
+      "open": 11731.58,
+      "high": 11794.28,
+      "low": 11435.7,
+      "close": 11469.66,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-08-31": {
+      "date": "2026-08-31",
+      "open": 11529.16,
+      "high": 11587.26,
+      "low": 11444.21,
+      "close": 11535.05,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-01": {
+      "date": "2026-09-01",
+      "open": 11296.63,
+      "high": 11389.62,
+      "low": 11172.9,
+      "close": 11288.61,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-02": {
+      "date": "2026-09-02",
+      "open": 11243.55,
+      "high": 11388.99,
+      "low": 11154.67,
+      "close": 11339.25,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-03": {
+      "date": "2026-09-03",
+      "open": 11219.44,
+      "high": 11371.33,
+      "low": 11056.38,
+      "close": 11352.13,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-04": {
+      "date": "2026-09-04",
+      "open": 11508.7,
+      "high": 11750.25,
+      "low": 11467.34,
+      "close": 11735.26,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-08": {
+      "date": "2026-09-08",
+      "open": 11987.29,
+      "high": 12023.86,
+      "low": 11843.26,
+      "close": 11887.87,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-09": {
+      "date": "2026-09-09",
+      "open": 11866.5,
+      "high": 12016.09,
+      "low": 11854.22,
+      "close": 11931.32,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-10": {
+      "date": "2026-09-10",
+      "open": 11663.0,
+      "high": 11733.68,
+      "low": 11561.04,
+      "close": 11614.17,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-11": {
+      "date": "2026-09-11",
+      "open": 11753.87,
+      "high": 11910.2,
+      "low": 11711.33,
+      "close": 11824.0,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-14": {
+      "date": "2026-09-14",
+      "open": 11191.82,
+      "high": 11285.3,
+      "low": 11110.11,
+      "close": 11131.28,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-15": {
+      "date": "2026-09-15",
+      "open": 11233.04,
+      "high": 11304.24,
+      "low": 11128.88,
+      "close": 11175.55,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-16": {
+      "date": "2026-09-16",
+      "open": 11347.68,
+      "high": 11413.46,
+      "low": 11132.26,
+      "close": 11246.11,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-17": {
+      "date": "2026-09-17",
+      "open": 11568.47,
+      "high": 11643.88,
+      "low": 11533.95,
+      "close": 11599.49,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-18": {
+      "date": "2026-09-18",
+      "open": 11691.0,
+      "high": 11922.95,
+      "low": 11686.09,
+      "close": 11921.69,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-21": {
+      "date": "2026-09-21",
+      "open": 12145.92,
+      "high": 12491.61,
+      "low": 12059.3,
+      "close": 12433.17,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-22": {
+      "date": "2026-09-22",
+      "open": 12338.88,
+      "high": 12708.34,
+      "low": 12338.52,
+      "close": 12689.82,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-23": {
+      "date": "2026-09-23",
+      "open": 12659.08,
+      "high": 12660.91,
+      "low": 12371.37,
+      "close": 12534.28,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-24": {
+      "date": "2026-09-24",
+      "open": 12309.09,
+      "high": 12517.92,
+      "low": 12258.39,
+      "close": 12492.54,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-25": {
+      "date": "2026-09-25",
+      "open": 12565.84,
+      "high": 12732.78,
+      "low": 12549.59,
+      "close": 12668.93,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-28": {
+      "date": "2026-09-28",
+      "open": 12595.14,
+      "high": 12665.4,
+      "low": 12277.41,
+      "close": 12465.24,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-29": {
+      "date": "2026-09-29",
+      "open": 12667.37,
+      "high": 12773.89,
+      "low": 12588.86,
+      "close": 12629.16,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-09-30": {
+      "date": "2026-09-30",
+      "open": 12665.67,
+      "high": 12731.1,
+      "low": 12555.65,
+      "close": 12628.62,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-01": {
+      "date": "2026-10-01",
+      "open": 12651.56,
+      "high": 12913.4,
+      "low": 12587.34,
+      "close": 12829.0,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-02": {
+      "date": "2026-10-02",
+      "open": 13130.76,
+      "high": 13269.33,
+      "low": 13082.01,
+      "close": 13136.67,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-05": {
+      "date": "2026-10-05",
+      "open": 13148.84,
+      "high": 13179.71,
+      "low": 13004.67,
+      "close": 13172.74,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-06": {
+      "date": "2026-10-06",
+      "open": 13260.97,
+      "high": 13349.96,
+      "low": 13196.5,
+      "close": 13217.82,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-07": {
+      "date": "2026-10-07",
+      "open": 12932.51,
+      "high": 13082.11,
+      "low": 12864.94,
+      "close": 13066.15,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-08": {
+      "date": "2026-10-08",
+      "open": 12842.79,
+      "high": 12997.48,
+      "low": 12483.95,
+      "close": 12623.71,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-09": {
+      "date": "2026-10-09",
+      "open": 12796.0,
+      "high": 12826.67,
+      "low": 12507.88,
+      "close": 12572.42,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-12": {
+      "date": "2026-10-12",
+      "open": 12361.24,
+      "high": 12378.31,
+      "low": 12216.45,
+      "close": 12236.79,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-13": {
+      "date": "2026-10-13",
+      "open": 11959.54,
+      "high": 12217.21,
+      "low": 11861.28,
+      "close": 12208.79,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-14": {
+      "date": "2026-10-14",
+      "open": 11960.04,
+      "high": 12022.21,
+      "low": 11638.92,
+      "close": 11684.38,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-15": {
+      "date": "2026-10-15",
+      "open": 11280.89,
+      "high": 11620.14,
+      "low": 11171.53,
+      "close": 11581.21,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-16": {
+      "date": "2026-10-16",
+      "open": 11345.01,
+      "high": 11480.76,
+      "low": 11128.08,
+      "close": 11137.29,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-19": {
+      "date": "2026-10-19",
+      "open": 11466.12,
+      "high": 11550.92,
+      "low": 11293.45,
+      "close": 11316.34,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-20": {
+      "date": "2026-10-20",
+      "open": 11170.58,
+      "high": 11460.13,
+      "low": 11043.24,
+      "close": 11283.81,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-21": {
+      "date": "2026-10-21",
+      "open": 11494.43,
+      "high": 11562.25,
+      "low": 11355.29,
+      "close": 11505.56,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-22": {
+      "date": "2026-10-22",
+      "open": 11049.07,
+      "high": 11140.33,
+      "low": 10666.41,
+      "close": 10731.98,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-23": {
+      "date": "2026-10-23",
+      "open": 10675.54,
+      "high": 10923.18,
+      "low": 10667.92,
+      "close": 10779.46,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-26": {
+      "date": "2026-10-26",
+      "open": 10843.37,
+      "high": 11182.46,
+      "low": 10823.85,
+      "close": 11083.47,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-27": {
+      "date": "2026-10-27",
+      "open": 11251.73,
+      "high": 11527.33,
+      "low": 11217.67,
+      "close": 11482.5,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-28": {
+      "date": "2026-10-28",
+      "open": 11557.38,
+      "high": 11731.3,
+      "low": 11488.36,
+      "close": 11684.0,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-29": {
+      "date": "2026-10-29",
+      "open": 11496.2,
+      "high": 11620.79,
+      "low": 11363.8,
+      "close": 11518.2,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-10-30": {
+      "date": "2026-10-30",
+      "open": 10855.81,
+      "high": 10957.32,
+      "low": 10439.01,
+      "close": 10688.8,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-02": {
+      "date": "2026-11-02",
+      "open": 10762.48,
+      "high": 10890.94,
+      "low": 10300.97,
+      "close": 10328.33,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-03": {
+      "date": "2026-11-03",
+      "open": 10574.1,
+      "high": 10761.85,
+      "low": 10530.68,
+      "close": 10600.4,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-04": {
+      "date": "2026-11-04",
+      "open": 10485.88,
+      "high": 10652.02,
+      "low": 10064.73,
+      "close": 10268.65,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-05": {
+      "date": "2026-11-05",
+      "open": 9806.31,
+      "high": 9838.13,
+      "low": 8997.39,
+      "close": 9011.14,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-06": {
+      "date": "2026-11-06",
+      "open": 9495.21,
+      "high": 9627.26,
+      "low": 9221.35,
+      "close": 9390.25,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-09": {
+      "date": "2026-11-09",
+      "open": 9496.83,
+      "high": 10116.64,
+      "low": 9467.26,
+      "close": 10033.93,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-10": {
+      "date": "2026-11-10",
+      "open": 9876.81,
+      "high": 10197.21,
+      "low": 9777.17,
+      "close": 9998.33,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-11": {
+      "date": "2026-11-11",
+      "open": 10469.04,
+      "high": 10787.05,
+      "low": 10287.32,
+      "close": 10564.11,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-12": {
+      "date": "2026-11-12",
+      "open": 10174.12,
+      "high": 10688.24,
+      "low": 10174.12,
+      "close": 10506.67,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-13": {
+      "date": "2026-11-13",
+      "open": 10412.08,
+      "high": 10461.98,
+      "low": 9828.98,
+      "close": 10146.32,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-16": {
+      "date": "2026-11-16",
+      "open": 9685.03,
+      "high": 9818.76,
+      "low": 9587.11,
+      "close": 9610.65,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-17": {
+      "date": "2026-11-17",
+      "open": 9698.26,
+      "high": 9745.95,
+      "low": 9295.02,
+      "close": 9642.88,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-18": {
+      "date": "2026-11-18",
+      "open": 9788.63,
+      "high": 9828.19,
+      "low": 9493.93,
+      "close": 9652.8,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-19": {
+      "date": "2026-11-19",
+      "open": 9938.33,
+      "high": 10109.88,
+      "low": 9412.19,
+      "close": 9419.72,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-20": {
+      "date": "2026-11-20",
+      "open": 9160.8,
+      "high": 9204.42,
+      "low": 8342.21,
+      "close": 8408.59,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "open": 9596.28,
+      "high": 9728.12,
+      "low": 9374.83,
+      "close": 9588.05,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-24": {
+      "date": "2026-11-24",
+      "open": 9161.77,
+      "high": 9197.55,
+      "low": 8657.78,
+      "close": 8832.5,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "open": 8302.93,
+      "high": 8781.01,
+      "low": 8129.24,
+      "close": 8774.86,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "open": 9036.29,
+      "high": 9213.64,
+      "low": 8789.31,
+      "close": 9186.71,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "open": 9346.04,
+      "high": 9569.36,
+      "low": 9321.94,
+      "close": 9438.71,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "open": 9659.24,
+      "high": 9944.4,
+      "low": 9545.12,
+      "close": 9883.19,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "open": 9694.2,
+      "high": 9786.01,
+      "low": 9498.89,
+      "close": 9626.8,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "open": 9708.29,
+      "high": 10093.44,
+      "low": 9669.74,
+      "close": 10002.29,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "open": 9478.19,
+      "high": 9539.64,
+      "low": 9278.78,
+      "close": 9362.48,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "open": 8999.16,
+      "high": 9056.93,
+      "low": 8835.48,
+      "close": 8991.85,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-08": {
+      "date": "2026-12-08",
+      "open": 9081.83,
+      "high": 9121.32,
+      "low": 8851.35,
+      "close": 8933.82,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "open": 8893.71,
+      "high": 9232.01,
+      "low": 8869.78,
+      "close": 9228.14,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "open": 9089.87,
+      "high": 9344.28,
+      "low": 8784.38,
+      "close": 8794.95,
+      "vol_lots": 0,
+      "intraday": false
+    }
+  }
+}
