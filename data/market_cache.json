@@ -1952,7 +1952,16 @@
       "high": 340.58,
       "low": 323.66,
       "close": 324.26,
-      "vol_lots": 21856,
+      "vol_lots": 21946,
+      "intraday": false
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "open": 323.21,
+      "high": 332.07,
+      "low": 321.81,
+      "close": 330.97,
+      "vol_lots": 13396,
       "intraday": false
     }
   },
@@ -3097,6 +3106,15 @@
       "high": 9344.28,
       "low": 8784.38,
       "close": 8794.95,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "open": 8882.04,
+      "high": 9218.1,
+      "low": 8822.37,
+      "close": 9167.84,
       "vol_lots": 0,
       "intraday": false
     }
