@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026/12/12 23:43",
+    "updated_at": "2026/12/13 17:18",
     "timezone": "Asia/Taipei (UTC+8)",
     "latest_tw_date": "2026-12-11",
     "latest_tw_md": "12/11",
@@ -11,20 +11,22 @@
     "is_intraday": false,
     "ma10": 93.84,
     "ma20": 92.79,
+    "bias_ma20_pct": -7.16,
+    "support_20d": 84.45,
     "vol_ratio": 1.45,
     "latest_us_date": "2026-12-11",
     "latest_us_tsm_pct": 2.07,
     "latest_us_sox_pct": 4.24
   },
   "next_buy_plan": {
-    "title": "下一週預測最佳購買點",
+    "title": "本週預測最佳購買點",
     "week_range": "12/14(週一) ～ 12/18(週五)",
     "best_date_iso": "2026-12-14",
     "best_md": "12/14",
     "best_wd": "一",
     "best_time": "12:00 ～ 12:30",
     "pred_mid": 87.55,
-    "target_zone_low": 86.77,
+    "target_zone_low": 86.68,
     "target_zone_high": 87.55,
     "second_md": "12/15",
     "second_wd": "二",
@@ -33,19 +35,19 @@
     "fallback_md": "12/21",
     "fallback_wd": "一",
     "fallback_time": "12:00",
-    "reason": "週五爆量急殺5.4%收86.15，經驗上隔日(12/14週一)早盤至中午消化融資餘震最易見短底；建議中午鎖定 86.77～87.55 元承接。",
-    "short_note_50": "急跌後隔日(12/14週一)中午最易測底，目標86.8~87.5元；沒買到改12/21週一補買。",
+    "reason": "上週五急殺5.4%收86.15後，美股費半強彈+4.2%(TSM+2.1%)將帶動週一開高；切勿追9點開盤，建議12/14(週一)中午壓回 86.68～87.55 元先買一點試單(約0.5張)。",
+    "short_note_50": "美股強彈勿追早盤！12/14中午回86.7~87.5先買半張試單，未買到12/21補。",
     "week_days": [
       {
         "iso": "2026-12-14",
         "d": "12/14",
         "w": "一",
         "mid": 87.55,
-        "zone_low": 86.77,
+        "zone_low": 86.68,
         "lo": 85.66,
         "hi": 89.44,
         "events": [
-          "融資餘震測底"
+          "美股反彈勿追早盤"
         ],
         "is_best": true,
         "is_second": false
@@ -101,6 +103,80 @@
         ],
         "is_best": false,
         "is_second": false
+      }
+    ]
+  },
+  "four_week_plan": {
+    "regime_title": "急跌高波動築底期：分 4 週『先試單 → 守穩加碼 → 觀察 → 留彈看財報』",
+    "regime_summary": "目前 0050 (86.15元) 低於月線(92.8元)達 7.2%，且日波動率高達 4.2%。一次買滿怕二次測底、完全空手怕V轉踏空；最佳策略是把未來一個月預算拆成『25% → 35% → 10%(觀察) → 30%』四步走。",
+    "weeks": [
+      {
+        "week_num": 1,
+        "week_label": "第 1 週（本週）",
+        "date_range": "12/14 ～ 12/18",
+        "trading_days": 5,
+        "action": "先買一點試單",
+        "tone": "primary",
+        "share_pct": 25,
+        "lot_hint": "約 0.5 張（不追早盤跳高）",
+        "best_day_md": "12/14",
+        "best_day_wd": "一",
+        "best_day_zone": "86.7～87.5",
+        "mid_range": "87.5 ～ 88.6",
+        "vol_band": "84.2 ～ 92.8",
+        "catalysts": "美股費半+4.2%連動、台指期結算、0050季換股生效、美AI財報(甲骨文/美光)＋超級央行週",
+        "rule": "位階已處低檔區，先在預測低點買基本試單倉；若盤中急殺回測前低 84.5～85.8 元可多撿一點，開高衝過 88.7 元則不追。"
+      },
+      {
+        "week_num": 2,
+        "week_label": "第 2 週（下週）",
+        "date_range": "12/21 ～ 12/24",
+        "trading_days": 4,
+        "action": "確認守穩再買主力",
+        "tone": "ok",
+        "share_pct": 35,
+        "lot_hint": "約 1 張（打第二隻腳確認）",
+        "best_day_md": "12/21",
+        "best_day_wd": "一",
+        "best_day_zone": "87.7～88.7",
+        "mid_range": "88.7 ～ 89.4",
+        "vol_band": "83.6 ～ 95.2",
+        "catalysts": "外資耶誕休假量縮・內資作帳",
+        "rule": "觀察第 1 週震盪後是否穩守前低支撐 84.5 元；若有守住且波動收斂，於該週低點補齊核心部位（若跌破 83.5 元則暫停改觀察）。"
+      },
+      {
+        "week_num": 3,
+        "week_label": "第 3 週",
+        "date_range": "12/28 ～ 12/31",
+        "trading_days": 4,
+        "action": "繼續觀察・不追反彈",
+        "tone": "warn",
+        "share_pct": 10,
+        "lot_hint": "0 張觀望（急跌才撿）",
+        "best_day_md": "12/28",
+        "best_day_wd": "一",
+        "best_day_zone": "88.5～89.5",
+        "mid_range": "89.5 ～ 90.0",
+        "vol_band": "83.0 ～ 97.0",
+        "catalysts": "跨年封關量縮・法人結帳觀望",
+        "rule": "股價反彈接近月線反壓（91.3～92.8 元）且遇假期量縮時多看少動，抱緊前兩週部位看戲；除非非理性急跌回 86.2 元以下才出手。"
+      },
+      {
+        "week_num": 4,
+        "week_label": "第 4 週",
+        "date_range": "01/04 ～ 01/08",
+        "trading_days": 5,
+        "action": "留子彈看營收與法說",
+        "tone": "soft",
+        "share_pct": 30,
+        "lot_hint": "約 0.5～1 張（關鍵表態倉）",
+        "best_day_md": "01/04",
+        "best_day_wd": "一",
+        "best_day_zone": "89.0～90.0",
+        "mid_range": "90.0 ～ 90.4",
+        "vol_band": "82.0 ～ 98.5",
+        "catalysts": "外資歸隊＋12月營收＆台積電1月法說前夕",
+        "rule": "保留 3 成子彈等月初營收與台積電法說前風向明朗：若外資歸隊帶量站回月線 92.8 元順勢補齊；若法說前壓回洗盤正好逢低撿便宜。"
       }
     ]
   },
@@ -656,11 +732,11 @@
       "v1": null,
       "v2": null,
       "v3": 87.55,
-      "buy_zone_low": 86.77,
+      "buy_zone_low": 86.68,
       "lo": 85.66,
       "hi": 89.44,
       "events": [
-        "融資餘震測底"
+        "美股反彈勿追早盤"
       ],
       "f": true
     },
@@ -929,8 +1005,8 @@
       "v2": null,
       "v3": 90.37,
       "buy_zone_low": 89.56,
-      "lo": 81.78,
-      "hi": 98.96,
+      "lo": 81.63,
+      "hi": 99.11,
       "events": [],
       "f": true
     },
@@ -943,8 +1019,8 @@
       "v2": null,
       "v3": 90.56,
       "buy_zone_low": 89.74,
-      "lo": 81.96,
-      "hi": 99.16,
+      "lo": 81.59,
+      "hi": 99.53,
       "events": [],
       "f": true
     },
@@ -957,8 +1033,50 @@
       "v2": null,
       "v3": 90.62,
       "buy_zone_low": 89.8,
-      "lo": 82.01,
-      "hi": 99.23,
+      "lo": 81.43,
+      "hi": 99.81,
+      "events": [],
+      "f": true
+    },
+    {
+      "iso": "2027-01-15",
+      "d": "01/15",
+      "w": "五",
+      "a": null,
+      "v1": null,
+      "v2": null,
+      "v3": 90.51,
+      "buy_zone_low": 89.51,
+      "lo": 81.13,
+      "hi": 99.89,
+      "events": [],
+      "f": true
+    },
+    {
+      "iso": "2027-01-18",
+      "d": "01/18",
+      "w": "一",
+      "a": null,
+      "v1": null,
+      "v2": null,
+      "v3": 90.53,
+      "buy_zone_low": 89.54,
+      "lo": 81.02,
+      "hi": 100.04,
+      "events": [],
+      "f": true
+    },
+    {
+      "iso": "2027-01-19",
+      "d": "01/19",
+      "w": "二",
+      "a": null,
+      "v1": null,
+      "v2": null,
+      "v3": 90.61,
+      "buy_zone_low": 89.79,
+      "lo": 81.1,
+      "hi": 100.12,
       "events": [],
       "f": true
     }

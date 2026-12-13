@@ -396,52 +396,49 @@ def run_pipeline() -> dict:
     vol20_now = sum(r["vol_lots"] for r in rows[-20:]) / 20.0
     vol_ratio = last_row["vol_lots"] / max(1.0, vol20_now)
 
-    fut_dates = next_trading_days(last_date, 22)
+    fut_dates = next_trading_days(last_date, 25)
 
     # Check if there is already a NEWER US close after last_date (e.g., running Saturday morning or Monday pre-open!)
     pending_us_tsm, pending_us_sox = overnight_us_returns(last_date, fut_dates[0], tsm_r, sox_r)
     pending_us_comp = 0.65 * pending_us_tsm + 0.35 * pending_us_sox
 
-    # Empirical post-shock curve: after a >= 3.5% drop, T+1 often tests lower intraday (-1.8% low, -0.3% close)
-    # due to T+2 margin call settlement before mean-reverting on T+2..T+5.
     recent_big_drop = last_ret <= -0.035
+    support_close_20d = min(closes[-20:])
+    support_low_20d = min(r["low"] for r in rows[-20:])
+    bias_ma20 = (last_close - ma20_now) / ma20_now
 
     p = last_close
-    # Equilibrium anchor blends MA10 and MA20 conservatively (damped so after big drop it doesn't unrealistically V-bounce in 2 days)
     eq_anchor = 0.45 * last_close + 0.30 * ma10_now + 0.25 * ma20_now
 
     fut_series = []
     for step_idx, f_iso in enumerate(fut_dates, start=1):
         f_date = datetime.date.fromisoformat(f_iso)
         wd = f_date.weekday()  # 0=Mon .. 4=Fri
-        eq_anchor = eq_anchor * (1.0 + 0.00045)  # ~11.5% annualized long-term drift
+        eq_anchor = eq_anchor * (1.0 + 0.00045)
 
         if step_idx == 1 and abs(pending_us_comp) > 1e-6:
-            # Incorporate actual known overnight US session for next trading day!
             p = p * (1.0 + rolling_beta * pending_us_comp) + 0.08 * (eq_anchor - p)
-            intraday_dip_bias = 0.014 if pending_us_comp < 0 else 0.009
+            intraday_dip_bias = 0.014 if pending_us_comp < 0 else 0.010
         elif step_idx == 1 and recent_big_drop:
-            # Post-crash T+1 margin flush / support test
             p = p * (1.0 - 0.0035)
             intraday_dip_bias = 0.016
         elif step_idx == 2 and recent_big_drop:
-            # T+2 stabilization / early rebound
             p = p + 0.14 * (eq_anchor - p)
             intraday_dip_bias = 0.012
         else:
-            # Normal damped mean reversion + subtle weekday & settlement rhythm
             wd_micro = -0.0018 if wd == 4 else (0.0012 if wd == 2 else (-0.0006 if wd == 0 else 0.0))
             if is_quarterly_ftse_friday(f_date):
-                wd_micro -= 0.0015  # Quarterly FTSE rebalance closing volatility
+                wd_micro -= 0.0015
             p = p + 0.13 * (eq_anchor - p) + p * wd_micro
             intraday_dip_bias = 0.011 if wd in (0, 4) else 0.009
 
-        # Expected intraday buyable dip around noon / low zone
         exp_low_zone = round(p * (1.0 - intraday_dip_bias), 2)
-        band = round(p * min(0.095, max(0.016, 0.52 * daily_vol) * math.sqrt(step_idx)), 2)
+        band = round(p * min(0.105, max(0.016, 0.52 * daily_vol) * math.sqrt(step_idx)), 2)
 
         tag_events = []
-        if step_idx == 1 and recent_big_drop:
+        if step_idx == 1 and pending_us_comp >= 0.01:
+            tag_events.append("美股反彈勿追早盤")
+        elif step_idx == 1 and (recent_big_drop or pending_us_comp <= -0.01):
             tag_events.append("融資餘震測底")
         if is_third_wednesday(f_date):
             tag_events.append("台指期月結算")
@@ -463,63 +460,181 @@ def run_pipeline() -> dict:
             "f": True,
         })
 
-    # --- Identify Next Target Week (5 trading days) & Optimal Predicted Buy Point ---
-    # If today is Friday after close (or weekend), target week is next calendar week (fut_series[:5]).
-    # If today is Mon-Thu, we pick the upcoming 5 trading days window (or remaining days of current week + next week)
-    # Specifically, user wants "下一週的預測購買點" + "如果沒有買到，就下週一再買"!
+    # --- Group future days by ISO calendar week ---
     last_dt_obj = datetime.date.fromisoformat(last_date)
-    last_iso_year, last_iso_week, last_iso_wd = last_dt_obj.isocalendar()
+    last_iso_year, last_iso_week, _ = last_dt_obj.isocalendar()
 
-    # Group future days by ISO calendar week
     weeks_map: Dict[Tuple[int, int], List[dict]] = {}
     for item in fut_series:
         iy, iw, _ = datetime.date.fromisoformat(item["iso"]).isocalendar()
         weeks_map.setdefault((iy, iw), []).append(item)
 
     sorted_week_keys = sorted(weeks_map.keys())
-    # If current week still has >= 2 future trading days left (e.g., running Mon-Wed), target current week;
-    # If today is Thu/Fri (0-1 day left in current week), target NEXT full week!
     first_wk = sorted_week_keys[0]
     if first_wk == (last_iso_year, last_iso_week) and len(weeks_map[first_wk]) < 2 and len(sorted_week_keys) > 1:
-        target_wk_key = sorted_week_keys[1]
-        backup_wk_key = sorted_week_keys[2] if len(sorted_week_keys) > 2 else sorted_week_keys[1]
-        week_title = "下一週預測最佳購買點"
+        start_wk_idx = 1
+        week_title = "本週／下一週預測最佳購買點"
     elif first_wk != (last_iso_year, last_iso_week):
-        target_wk_key = first_wk
-        backup_wk_key = sorted_week_keys[1] if len(sorted_week_keys) > 1 else first_wk
-        week_title = "下一週預測最佳購買點"
+        start_wk_idx = 0
+        week_title = "本週預測最佳購買點" if now_tw.date() >= datetime.date.fromisoformat(weeks_map[first_wk][0]["iso"]) - datetime.timedelta(days=1) else "下一週預測最佳購買點"
     else:
-        target_wk_key = first_wk
-        backup_wk_key = sorted_week_keys[1] if len(sorted_week_keys) > 1 else first_wk
+        start_wk_idx = 0
         week_title = "本週剩餘＆最新預測買點"
 
+    target_wk_key = sorted_week_keys[start_wk_idx]
+    backup_wk_key = sorted_week_keys[min(len(sorted_week_keys) - 1, start_wk_idx + 1)]
+
     target_week_days = weeks_map[target_wk_key]
-    # Pick day in target week with lowest predicted buy_zone_low / v3 midpoint
     ranked_days = sorted(target_week_days, key=lambda x: (x["v3"] + x["buy_zone_low"]) / 2.0)
     best_day = ranked_days[0]
     second_day = ranked_days[1] if len(ranked_days) > 1 else ranked_days[0]
-
-    # Fallback day: first trading day (Monday) of the FOLLOWING week!
     fallback_day = weeks_map[backup_wk_key][0]
 
-    # Build concise <=50 char & spouse-friendly rationale for the best buy point
-    if recent_big_drop and best_day["iso"] == target_week_days[0]["iso"]:
+    if recent_big_drop and pending_us_comp >= 0.01 and best_day["iso"] == target_week_days[0]["iso"]:
         buy_reason = (
-            f"週五爆量急殺{abs(last_ret)*100:.1f}%收{last_close:.2f}，經驗上隔日({best_day['d']}週{best_day['w']})早盤至中午消化融資餘震最易見短底；"
-            f"建議中午鎖定 {best_day['buy_zone_low']:.2f}～{best_day['v3']:.2f} 元承接。"
+            f"上週五急殺{abs(last_ret)*100:.1f}%收{last_close:.2f}後，美股費半強彈{pending_us_sox*100:+.1f}%(TSM{pending_us_tsm*100:+.1f}%)將帶動週一開高；"
+            f"切勿追9點開盤，建議{best_day['d']}(週{best_day['w']})中午壓回 {best_day['buy_zone_low']:.2f}～{best_day['v3']:.2f} 元先買一點試單(約0.5張)。"
         )
         short_card_note = (
-            f"急跌後隔日({best_day['d']}週{best_day['w']})中午最易測底，目標{best_day['buy_zone_low']:.1f}~{best_day['v3']:.1f}元；沒買到改{fallback_day['d']}週一補買。"
+            f"美股強彈勿追早盤！{best_day['d']}中午回{best_day['buy_zone_low']:.1f}~{best_day['v3']:.1f}先買半張試單，未買到{fallback_day['d']}補。"
+        )[:50]
+    elif recent_big_drop and best_day["iso"] == target_week_days[0]["iso"]:
+        buy_reason = (
+            f"爆量急殺{abs(last_ret)*100:.1f}%收{last_close:.2f}，經驗上隔日({best_day['d']}週{best_day['w']})早盤至中午消化融資餘震最易見短底；"
+            f"建議中午鎖定 {best_day['buy_zone_low']:.2f}～{best_day['v3']:.2f} 元先買一點試單。"
+        )
+        short_card_note = (
+            f"急跌後隔日({best_day['d']}週{best_day['w']})中午最易測底，目標{best_day['buy_zone_low']:.1f}~{best_day['v3']:.1f}元；沒買到改{fallback_day['d']}週一補。"
         )[:50]
     else:
         ev_txt = f"（{best_day['events'][0]}）" if best_day["events"] else ""
         buy_reason = (
             f"模型推估該週低點落在 {best_day['d']}(週{best_day['w']}){ev_txt}，預測中軸 {best_day['v3']:.2f} 元；"
-            f"建議中午 12:00 鎖定 {best_day['buy_zone_low']:.2f}～{best_day['v3']:.2f} 元區間買進。"
+            f"建議中午 12:00 鎖定 {best_day['buy_zone_low']:.2f}～{best_day['v3']:.2f} 元區間分批承接。"
         )
         short_card_note = (
-            f"下週預測低點在{best_day['d']}(週{best_day['w']})中午，目標{best_day['buy_zone_low']:.1f}~{best_day['v3']:.1f}元；未成交則{fallback_day['d']}週一補買。"
+            f"預測低點在{best_day['d']}(週{best_day['w']})中午，目標{best_day['buy_zone_low']:.1f}~{best_day['v3']:.1f}元；未成交則{fallback_day['d']}週一補買。"
         )[:50]
+
+    # --- Build 4-Week Volatility & Tactical Pacing Plan ---
+    four_week_keys = sorted_week_keys[start_wk_idx:start_wk_idx + 4]
+    high_vol_regime = daily_vol >= 0.025
+    deep_pullback = bias_ma20 <= -0.04
+    overheated = bias_ma20 >= 0.045
+
+    if deep_pullback and high_vol_regime:
+        month_regime_title = "急跌高波動築底期：分 4 週『先試單 → 守穩加碼 → 觀察 → 留彈看財報』"
+        month_regime_summary = (
+            f"目前 0050 ({last_close:.2f}元) 低於月線({ma20_now:.1f}元)達 {abs(bias_ma20)*100:.1f}%，且日波動率高達 {daily_vol*100:.1f}%。"
+            f"一次買滿怕二次測底、完全空手怕V轉踏空；最佳策略是把未來一個月預算拆成『25% → 35% → 10%(觀察) → 30%』四步走。"
+        )
+        wk_templates = [
+            {
+                "action": "先買一點試單",
+                "tone": "primary",
+                "share_pct": 25,
+                "lot_hint": "約 0.5 張（不追早盤跳高）",
+                "rule": f"位階已處低檔區，先在預測低點買基本試單倉；若盤中急殺回測前低 {support_close_20d:.1f}～{support_close_20d+1.3:.1f} 元可多撿一點，開高衝過 {round(last_close*1.03, 1)} 元則不追。",
+            },
+            {
+                "action": "確認守穩再買主力",
+                "tone": "ok",
+                "share_pct": 35,
+                "lot_hint": "約 1 張（打第二隻腳確認）",
+                "rule": f"觀察第 1 週震盪後是否穩守前低支撐 {support_close_20d:.1f} 元；若有守住且波動收斂，於該週低點補齊核心部位（若跌破 {support_low_20d:.1f} 元則暫停改觀察）。",
+            },
+            {
+                "action": "繼續觀察・不追反彈",
+                "tone": "warn",
+                "share_pct": 10,
+                "lot_hint": "0 張觀望（急跌才撿）",
+                "rule": f"股價反彈接近月線反壓（{ma20_now-1.5:.1f}～{ma20_now:.1f} 元）且遇假期量縮時多看少動，抱緊前兩週部位看戲；除非非理性急跌回 {last_close:.1f} 元以下才出手。",
+            },
+            {
+                "action": "留子彈看營收與法說",
+                "tone": "soft",
+                "share_pct": 30,
+                "lot_hint": "約 0.5～1 張（關鍵表態倉）",
+                "rule": f"保留 3 成子彈等月初營收與台積電法說前風向明朗：若外資歸隊帶量站回月線 {ma20_now:.1f} 元順勢補齊；若法說前壓回洗盤正好逢低撿便宜。",
+            },
+        ]
+    elif overheated:
+        month_regime_title = "高檔正乖離過熱期：分 4 週『先觀察 → 等回檔買 → 小額續扣 → 留彈防震』"
+        month_regime_summary = (
+            f"目前 0050 ({last_close:.2f}元) 高於月線({ma20_now:.1f}元)達 {bias_ma20*100:.1f}%，短線追高風險偏大，建議前兩週先觀察等拉回再分批進場。"
+        )
+        wk_templates = [
+            {"action": "繼續觀察・暫緩追高", "tone": "warn", "share_pct": 10, "lot_hint": "觀望或極小額零股", "rule": "短線乖離偏大，本週先觀察是否回測 10 日線，不急著追高買整張。"},
+            {"action": "回檔分批買一點", "tone": "primary", "share_pct": 30, "lot_hint": "約 0.5～1 張", "rule": "若有拉回消化獲利賣壓，於該週預測低點中午分批建立基本部位。"},
+            {"action": "紀律常態買進", "tone": "ok", "share_pct": 30, "lot_hint": "約 0.5～1 張", "rule": "確認月線支撐有守後，依週內預測低點維持常態節奏買進。"},
+            {"action": "留子彈看財報風向", "tone": "soft", "share_pct": 30, "lot_hint": "約 0.5～1 張", "rule": "保留最後 3 成彈性資金，待重要營收／法說事件前後逢低布局。"},
+        ]
+    else:
+        month_regime_title = "常態區間震盪期：分 4 週『均速分批・逢低微加碼』"
+        month_regime_summary = (
+            f"目前 0050 ({last_close:.2f}元) 與月線({ma20_now:.1f}元)乖離適中({bias_ma20*100:+.1f}%)，適合每週依模型預測低點穩定買進 25% 預算。"
+        )
+        wk_templates = [
+            {"action": "本週常態買一點", "tone": "primary", "share_pct": 25, "lot_hint": "約 0.5～1 張", "rule": "於本週預測最佳買點中午掛單承接，沒買到則隔週一補買。"},
+            {"action": "下週逢低分批買", "tone": "ok", "share_pct": 25, "lot_hint": "約 0.5～1 張", "rule": "維持每週固定節奏，若遇國際事件拉回可微幅加碼。"},
+            {"action": "區間上緣觀察／下緣買", "tone": "warn", "share_pct": 25, "lot_hint": "0.5 張或觀察", "rule": "若彈至區間上緣先小買或觀察，壓回中軸以下再買足。"},
+            {"action": "留子彈看月初數據", "tone": "soft", "share_pct": 25, "lot_hint": "約 0.5～1 張", "rule": "配合月初營收與總經數據公布，逢低完成整月配置。"},
+        ]
+
+    def detect_week_catalysts(w_days: List[dict], idx: int) -> str:
+        isos = [d["iso"] for d in w_days]
+        first_d = datetime.date.fromisoformat(isos[0])
+        last_d = datetime.date.fromisoformat(isos[-1])
+        notes = []
+        if idx == 0 and abs(pending_us_comp) >= 0.01:
+            notes.append(f"美股費半{pending_us_sox*100:+.1f}%連動")
+        if any(is_third_wednesday(datetime.date.fromisoformat(x)) for x in isos):
+            notes.append("台指期結算")
+        if any(is_quarterly_ftse_friday(datetime.date.fromisoformat(x)) for x in isos):
+            notes.append("0050季換股生效")
+        if first_d.month == 12 and 13 <= first_d.day <= 18:
+            notes.append("美AI財報(甲骨文/美光)＋超級央行週")
+        if first_d.month == 12 and 20 <= first_d.day <= 25:
+            notes.append("外資耶誕休假量縮・內資作帳")
+        if first_d.month == 12 and first_d.day >= 26:
+            notes.append("跨年封關量縮・法人結帳觀望")
+        if last_d.month == 1 and last_d.day <= 12:
+            notes.append("外資歸隊＋12月營收＆台積電1月法說前夕")
+        elif last_d.month in (4, 7, 10) and 5 <= last_d.day <= 16:
+            notes.append("月營收公布＆台積電季法說前夕")
+        if not notes:
+            notes.append(f"共 {len(w_days)} 個交易日・留意美股費半與月線乖離")
+        return "、".join(notes)
+
+    four_weeks_list = []
+    wk_labels = ["第 1 週（本週）", "第 2 週（下週）", "第 3 週", "第 4 週"]
+    for idx, wk_key in enumerate(four_week_keys):
+        w_days = weeks_map[wk_key]
+        if not w_days:
+            continue
+        tpl = wk_templates[min(idx, len(wk_templates) - 1)]
+        w_ranked = sorted(w_days, key=lambda x: (x["v3"] + x["buy_zone_low"]) / 2.0)
+        w_best = w_ranked[0]
+        mids = [x["v3"] for x in w_days]
+        los = [x["lo"] for x in w_days]
+        his = [x["hi"] for x in w_days]
+        four_weeks_list.append({
+            "week_num": idx + 1,
+            "week_label": wk_labels[idx] if idx < len(wk_labels) else f"第 {idx+1} 週",
+            "date_range": f"{w_days[0]['d']} ～ {w_days[-1]['d']}",
+            "trading_days": len(w_days),
+            "action": tpl["action"],
+            "tone": tpl["tone"],
+            "share_pct": tpl["share_pct"],
+            "lot_hint": tpl["lot_hint"],
+            "best_day_md": w_best["d"],
+            "best_day_wd": w_best["w"],
+            "best_day_zone": f"{w_best['buy_zone_low']:.1f}～{w_best['v3']:.1f}",
+            "mid_range": f"{min(mids):.1f} ～ {max(mids):.1f}",
+            "vol_band": f"{min(los):.1f} ～ {max(his):.1f}",
+            "catalysts": detect_week_catalysts(w_days, idx),
+            "rule": tpl["rule"],
+        })
 
     # --- Assemble History Slice (last 25 trading days) ---
     hist_start = max(0, len(rows) - 25)
@@ -566,6 +681,8 @@ def run_pipeline() -> dict:
             "is_intraday": last_row.get("intraday", False),
             "ma10": round(ma10_now, 2),
             "ma20": round(ma20_now, 2),
+            "bias_ma20_pct": round(bias_ma20 * 100.0, 2),
+            "support_20d": round(support_close_20d, 2),
             "vol_ratio": round(vol_ratio, 2),
             "latest_us_date": latest_us_tsm_date or latest_us_sox_date,
             "latest_us_tsm_pct": round(tsm_r.get(latest_us_tsm_date, 0.0) * 100.0, 2) if latest_us_tsm_date else 0.0,
@@ -605,6 +722,11 @@ def run_pipeline() -> dict:
                 }
                 for d in target_week_days
             ],
+        },
+        "four_week_plan": {
+            "regime_title": month_regime_title,
+            "regime_summary": month_regime_summary,
+            "weeks": four_weeks_list,
         },
         "validity": {
             "eval_days": len(eval_indices),
