@@ -827,6 +827,16 @@
       "close": 85.0,
       "vol_lots": 210794,
       "intraday": false
+    },
+    "2026-12-16": {
+      "date": "2026-12-16",
+      "time": "10:34:04",
+      "open": 84.1,
+      "high": 84.15,
+      "low": 82.05,
+      "close": 83.53,
+      "vol_lots": 153132,
+      "intraday": true
     }
   },
   "tsm": {
