@@ -2080,6 +2080,15 @@
       "close": 358.04,
       "vol_lots": 10451,
       "intraday": false
+    },
+    "2026-12-22": {
+      "date": "2026-12-22",
+      "open": 361.11,
+      "high": 343.76,
+      "low": 341.75,
+      "close": 342.38,
+      "vol_lots": 1140,
+      "intraday": false
     }
   },
   "sox": {
@@ -3286,6 +3295,15 @@
       "high": 10202.37,
       "low": 9919.51,
       "close": 10125.62,
+      "vol_lots": 0,
+      "intraday": false
+    },
+    "2026-12-22": {
+      "date": "2026-12-22",
+      "open": 9623.36,
+      "high": 9623.36,
+      "low": 9542.16,
+      "close": 9549.68,
       "vol_lots": 0,
       "intraday": false
     }
