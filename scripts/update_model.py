@@ -298,13 +298,18 @@ def run_pipeline() -> dict:
             r["us_sox"] = us
 
     closes = [r["close"] for r in rows]
+    lows = [r["low"] for r in rows]
 
     # --- Model Backtests (strictly 1-step out-of-sample) ---
     v1_preds = [closes[0]]
     v2_preds = [closes[0]]
     v3_preds = [closes[0]]
-    v3_bands: List[Tuple[float, float]] = [(closes[0], closes[0])]
-    rolling_beta = 0.50
+    v4_preds = [closes[0]]
+    v4_bands: List[Tuple[float, float]] = [(closes[0], closes[0])]
+    rolling_beta_v3 = 0.50
+    rolling_beta = 0.55
+    rolling_gamma = 0.55
+    q_dip_now = 0.011
 
     for i in range(1, len(rows)):
         prev = closes[i - 1]
@@ -319,32 +324,67 @@ def run_pipeline() -> dict:
         mom2 = 0.15 * prev_ret if abs(prev_ret) < 0.03 else -0.18 * prev_ret
         v2_preds.append(round(prev * (1.0 + mom2) + 0.22 * (ma10 - prev), 2))
 
-        # V3: Daily Auto-Calibrated Model (Overnight TSM/SOX rolling OLS beta + MA10 reversion + shock damping)
+        # V3: Naive overnight TSM/SOX rolling OLS beta (without time-zone catch-up deduction)
         us_comp = 0.65 * rows[i]["us_tsm"] + 0.35 * rows[i]["us_sox"]
         if i >= 8:
-            num, den = 0.0, 0.0
+            num3, den3 = 0.0, 0.0
             for j in range(max(1, i - 20), i):
                 tw_j = (closes[j] - closes[j - 1]) / closes[j - 1]
                 us_j = 0.65 * rows[j]["us_tsm"] + 0.35 * rows[j]["us_sox"]
-                num += tw_j * us_j
-                den += us_j * us_j
-            rolling_beta = max(0.30, min(0.85, num / (den + 1e-6))) if den > 1e-5 else 0.50
+                num3 += tw_j * us_j
+                den3 += us_j * us_j
+            rolling_beta_v3 = max(0.30, min(0.85, num3 / (den3 + 1e-6))) if den3 > 1e-5 else 0.50
         reversion = 0.14 * (ma10 - prev)
-        damping = -0.12 * prev_ret if abs(prev_ret) > 0.03 else 0.0
-        p3 = round(prev * (1.0 + rolling_beta * us_comp + damping) + reversion, 2)
+        damping3 = -0.12 * prev_ret if abs(prev_ret) > 0.03 else 0.0
+        p3 = round(prev * (1.0 + rolling_beta_v3 * us_comp + damping3) + reversion, 2)
         v3_preds.append(p3)
 
-        # Rolling 15-day residual std for 80% confidence band (~1.35 * std)
+        # V4: Auto-L1 Time-Zone Catch-Up Deduction + Upside Gap-Fade Damping + ATR Quantile Buy-Zone
+        if i >= 12:
+            best_g, best_b, best_loss = 0.55, 0.55, 1e9
+            for g_cand in (0.30, 0.45, 0.55, 0.65):
+                num4, den4 = 0.0, 0.0
+                for j in range(max(2, i - 22), i):
+                    tw_j = (closes[j] - closes[j - 1]) / closes[j - 1]
+                    pr_j = (closes[j - 1] - closes[j - 2]) / closes[j - 2]
+                    u_j = 0.65 * (rows[j]["us_tsm"] - g_cand * pr_j) + 0.35 * (rows[j]["us_sox"] - 0.5 * g_cand * pr_j)
+                    num4 += tw_j * u_j
+                    den4 += u_j * u_j
+                b_cand = max(0.30, min(0.85, num4 / (den4 + 1e-6))) if den4 > 1e-5 else 0.55
+                loss = 0.0
+                for j in range(max(2, i - 18), i):
+                    ma10_j = sum(closes[max(0, j - 10):j]) / len(closes[max(0, j - 10):j])
+                    pr_j = (closes[j - 1] - closes[j - 2]) / closes[j - 2]
+                    u_j = 0.65 * (rows[j]["us_tsm"] - g_cand * pr_j) + 0.35 * (rows[j]["us_sox"] - 0.5 * g_cand * pr_j)
+                    if u_j > 0.03:
+                        u_j = 0.03 + 0.50 * (u_j - 0.03)
+                    p_j = closes[j - 1] * (1.0 + b_cand * u_j) + 0.14 * (ma10_j - closes[j - 1])
+                    loss += abs(closes[j] - p_j)
+                if loss < best_loss:
+                    best_loss, best_g, best_b = loss, g_cand, b_cand
+            rolling_gamma, rolling_beta = best_g, best_b
+
+        u_net = 0.65 * (rows[i]["us_tsm"] - rolling_gamma * prev_ret) + 0.35 * (rows[i]["us_sox"] - 0.5 * rolling_gamma * prev_ret)
+        if u_net > 0.03:
+            u_net = 0.03 + 0.50 * (u_net - 0.03)
+        p4 = round(prev * (1.0 + rolling_beta * u_net) + reversion, 2)
+        v4_preds.append(p4)
+
+        if i >= 8:
+            dips = sorted([(closes[k] - lows[k]) / closes[k] for k in range(max(0, i - 15), i)])
+            q_dip_now = max(0.006, min(0.024, dips[int(0.60 * len(dips))]))
+
+        # Rolling 15-day residual MAE for adaptive confidence band
         if i >= 6:
             res_rets = [
-                abs(closes[k] - v3_preds[k]) / closes[k]
+                abs(closes[k] - v4_preds[k]) / closes[k]
                 for k in range(max(1, i - 15), i)
             ]
             avg_abs_err = sum(res_rets) / len(res_rets)
             band_pct = max(0.018, min(0.055, 1.55 * avg_abs_err))
         else:
             band_pct = 0.025
-        v3_bands.append((round(p3 * (1.0 - band_pct), 2), round(p3 * (1.0 + band_pct), 2)))
+        v4_bands.append((round(p4 * (1.0 - band_pct), 2), round(p4 * (1.0 + band_pct), 2)))
 
     # --- Evaluate Validity Metrics over trailing 25 trading days ---
     eval_len = min(25, len(rows) - 3)
@@ -358,35 +398,37 @@ def run_pipeline() -> dict:
     v1_mae, v1_mape = calc_metrics(v1_preds)
     v2_mae, v2_mape = calc_metrics(v2_preds)
     v3_mae, v3_mape = calc_metrics(v3_preds)
+    v4_mae, v4_mape = calc_metrics(v4_preds)
 
     band_hits = sum(
         1 for i in eval_indices
-        if v3_bands[i][0] <= rows[i]["high"] and rows[i]["low"] <= v3_bands[i][1]
+        if v4_bands[i][0] <= rows[i]["high"] and rows[i]["low"] <= v4_bands[i][1]
     )
     close_band_hits = sum(
         1 for i in eval_indices
-        if v3_bands[i][0] <= closes[i] <= v3_bands[i][1]
+        if v4_bands[i][0] <= closes[i] <= v4_bands[i][1]
     )
     band_hit_rate = round(band_hits / len(eval_indices) * 100)
     close_hit_rate = round(close_band_hits / len(eval_indices) * 100)
-    improvement_vs_v1 = round((1.0 - v3_mae / max(0.01, v1_mae)) * 100, 1)
+    improvement_vs_v1 = round((1.0 - v4_mae / max(0.01, v1_mae)) * 100, 1)
+    improvement_vs_v3 = round((1.0 - v4_mae / max(0.01, v3_mae)) * 100, 1)
 
     # Recent 20D volatility
     daily_rets = [(closes[i] - closes[i - 1]) / closes[i - 1] for i in range(max(1, len(closes) - 20), len(closes))]
     mean_r = sum(daily_rets) / len(daily_rets)
     daily_vol = math.sqrt(sum((x - mean_r) ** 2 for x in daily_rets) / max(1, len(daily_rets) - 1))
 
-    if v3_mape <= 3.0:
+    if v4_mape <= 3.0:
         validity_status = "valid"
-        validity_label = "模型有效・自動校正正常"
-    elif v3_mape <= 4.5:
+        validity_label = "V4模型有效・自動校正正常"
+    elif v4_mape <= 4.5:
         validity_status = "elevated"
         validity_label = "高波動期・區間已自動放寬"
     else:
         validity_status = "caution"
         validity_label = "劇烈震盪・建議分批保守掛單"
 
-    # --- Forward 21-Trading-Day (1 Month) Trajectory ---
+    # --- Forward 25-Trading-Day (1 Month) Trajectory ---
     last_row = rows[-1]
     last_date = last_row["date"]
     last_close = last_row["close"]
@@ -398,9 +440,16 @@ def run_pipeline() -> dict:
 
     fut_dates = next_trading_days(last_date, 25)
 
-    # Check if there is already a NEWER US close after last_date (e.g., running Saturday morning or Monday pre-open!)
+    # Net unpriced overnight US innovation for step 1 (deducting Taipei catch-up)
     pending_us_tsm, pending_us_sox = overnight_us_returns(last_date, fut_dates[0], tsm_r, sox_r)
-    pending_us_comp = 0.65 * pending_us_tsm + 0.35 * pending_us_sox
+    pending_us_raw = 0.65 * pending_us_tsm + 0.35 * pending_us_sox
+    pending_us_comp = (
+        0.65 * (pending_us_tsm - rolling_gamma * last_ret)
+        + 0.35 * (pending_us_sox - 0.5 * rolling_gamma * last_ret)
+        if abs(pending_us_raw) > 1e-6 else 0.0
+    )
+    if pending_us_comp > 0.03:
+        pending_us_comp = 0.03 + 0.50 * (pending_us_comp - 0.03)
 
     recent_big_drop = last_ret <= -0.035
     support_close_20d = min(closes[-20:])
@@ -416,21 +465,21 @@ def run_pipeline() -> dict:
         wd = f_date.weekday()  # 0=Mon .. 4=Fri
         eq_anchor = eq_anchor * (1.0 + 0.00045)
 
-        if step_idx == 1 and abs(pending_us_comp) > 1e-6:
-            p = p * (1.0 + rolling_beta * pending_us_comp) + 0.08 * (eq_anchor - p)
-            intraday_dip_bias = 0.014 if pending_us_comp < 0 else 0.010
+        if step_idx == 1 and abs(pending_us_raw) > 1e-6:
+            p = p * (1.0 + rolling_beta * pending_us_comp) + 0.10 * (eq_anchor - p)
+            intraday_dip_bias = max(q_dip_now, 0.014 if pending_us_comp < 0 else 0.010)
         elif step_idx == 1 and recent_big_drop:
             p = p * (1.0 - 0.0035)
-            intraday_dip_bias = 0.016
+            intraday_dip_bias = max(q_dip_now, 0.016)
         elif step_idx == 2 and recent_big_drop:
             p = p + 0.14 * (eq_anchor - p)
-            intraday_dip_bias = 0.012
+            intraday_dip_bias = max(q_dip_now, 0.012)
         else:
             wd_micro = -0.0018 if wd == 4 else (0.0012 if wd == 2 else (-0.0006 if wd == 0 else 0.0))
             if is_quarterly_ftse_friday(f_date):
                 wd_micro -= 0.0015
             p = p + 0.13 * (eq_anchor - p) + p * wd_micro
-            intraday_dip_bias = 0.011 if wd in (0, 4) else 0.009
+            intraday_dip_bias = q_dip_now * (1.08 if wd in (0, 4) else 0.95)
 
         exp_low_zone = round(p * (1.0 - intraday_dip_bias), 2)
         band = round(p * min(0.105, max(0.016, 0.52 * daily_vol) * math.sqrt(step_idx)), 2)
@@ -452,7 +501,9 @@ def run_pipeline() -> dict:
             "a": None,
             "v1": None,
             "v2": None,
+            "v3_old": None,
             "v3": round(p, 2),
+            "v4": round(p, 2),
             "buy_zone_low": exp_low_zone,
             "lo": round(p - band, 2),
             "hi": round(p + band, 2),
@@ -657,10 +708,13 @@ def run_pipeline() -> dict:
             "us_sox_pct": round(r["us_sox"] * 100.0, 2),
             "v1": v1_preds[i],
             "v2": v2_preds[i],
-            "v3": v3_preds[i],
-            "lo": v3_bands[i][0],
-            "hi": v3_bands[i][1],
-            "err_v3": round(r["close"] - v3_preds[i], 2),
+            "v3_old": v3_preds[i],
+            "v3": v4_preds[i],
+            "v4": v4_preds[i],
+            "lo": v4_bands[i][0],
+            "hi": v4_bands[i][1],
+            "err_v3": round(r["close"] - v4_preds[i], 2),
+            "err_v3_old": round(r["close"] - v3_preds[i], 2),
             "intraday": r.get("intraday", False),
             "f": False,
         })
@@ -670,6 +724,7 @@ def run_pipeline() -> dict:
 
     payload = {
         "meta": {
+            "model_version": "V4.0",
             "updated_at": now_tw.strftime("%Y/%m/%d %H:%M"),
             "timezone": "Asia/Taipei (UTC+8)",
             "latest_tw_date": last_date,
@@ -736,12 +791,19 @@ def run_pipeline() -> dict:
             "v1_mape": v1_mape,
             "v2_mae": v2_mae,
             "v2_mape": v2_mape,
-            "v3_mae": v3_mae,
-            "v3_mape": v3_mape,
+            "v3_old_mae": v3_mae,
+            "v3_old_mape": v3_mape,
+            "v3_mae": v4_mae,
+            "v3_mape": v4_mape,
+            "v4_mae": v4_mae,
+            "v4_mape": v4_mape,
             "improvement_vs_v1_pct": improvement_vs_v1,
+            "improvement_vs_v3_pct": improvement_vs_v3,
             "band_hit_rate_pct": band_hit_rate,
             "close_hit_rate_pct": close_hit_rate,
             "calibrated_us_beta": round(rolling_beta, 3),
+            "calibrated_catchup_gamma": round(rolling_gamma, 2),
+            "calibrated_dip_pct": round(q_dip_now * 100.0, 2),
             "daily_vol_pct": round(daily_vol * 100.0, 2),
         },
         "hist": hist_series,

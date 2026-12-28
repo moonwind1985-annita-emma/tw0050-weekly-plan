@@ -2,12 +2,12 @@ name: Daily 0050 Model Update
 
 on:
   schedule:
-    # 11:45 Taipei Time (Mon-Fri): Intraday pre-noon check + overnight US ADR calibration
-    - cron: '45 3 * * 1-5'
-    # 14:35 Taipei Time (Mon-Fri): Official TWSE close reconciliation & daily model recalibration
-    - cron: '35 6 * * 1-5'
-    # 09:30 Taipei Time (Saturday): Absorb Friday night US TSM/SOX close for next week's plan
-    - cron: '30 1 * * 6'
+    # 11:12 Taipei Time (Mon-Fri): Off-peak minute so GitHub queue finishes well before 12:00 noon
+    - cron: '12 3 * * 1-5'
+    # 14:18 Taipei Time (Mon-Fri): Off-peak minute right after TWSE official close settlement
+    - cron: '18 6 * * 1-5'
+    # 09:12 Taipei Time (Saturday): Absorb Friday night US TSM/SOX close for next week's plan
+    - cron: '12 1 * * 6'
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch latest TWSE & US data and recalibrate V3 model
+      - name: Fetch latest TWSE & US data and recalibrate V4 model
         run: python3 scripts/update_model.py
 
       - name: Commit and push updated forecast & validity metrics
@@ -36,6 +36,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(data): auto-update daily 0050 model & next-week buy point"
+            git commit -m "chore(data): auto-update daily 0050 V4 model & buy plan"
             git push
           fi
