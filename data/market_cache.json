@@ -899,6 +899,15 @@
       "close": 88.85,
       "vol_lots": 90452,
       "intraday": false
+    },
+    "2026-12-29": {
+      "date": "2026-12-29",
+      "open": 90.35,
+      "high": 91.2,
+      "low": 89.45,
+      "close": 90.8,
+      "vol_lots": 82152,
+      "intraday": false
     }
   },
   "tsm": {
@@ -2138,10 +2147,10 @@
     "2026-12-28": {
       "date": "2026-12-28",
       "open": 345.0,
-      "high": 345.4,
+      "high": 349.21,
       "low": 341.39,
-      "close": 344.11,
-      "vol_lots": 4145,
+      "close": 348.03,
+      "vol_lots": 8292,
       "intraday": false
     }
   },
@@ -3382,9 +3391,9 @@
     "2026-12-28": {
       "date": "2026-12-28",
       "open": 9615.4,
-      "high": 9738.58,
+      "high": 9866.03,
       "low": 9571.59,
-      "close": 9686.72,
+      "close": 9825.07,
       "vol_lots": 0,
       "intraday": false
     }
